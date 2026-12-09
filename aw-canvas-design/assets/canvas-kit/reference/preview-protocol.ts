@@ -59,7 +59,8 @@ export function usePreviewBridge<T extends HTMLElement>(onReset: () => void, opt
     }
     reportRef.current = report
     const observer = new ResizeObserver(report)
-    observer.observe(element)
+    // border-box: padding-only size changes (e.g. space reserved for an outside Alert) must also report.
+    observer.observe(element, { box: 'border-box' })
     const mutations = new MutationObserver(report)
     mutations.observe(element, { childList: true, subtree: true, attributes: true, characterData: true })
     const receive = (event: MessageEvent) => {
