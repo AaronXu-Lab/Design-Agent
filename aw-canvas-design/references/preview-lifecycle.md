@@ -18,7 +18,7 @@ const root = usePreviewBridge<HTMLDivElement>(
 return <div ref={root}><SharedView scene={scene} onChange={setScene} /></div>
 ```
 
-`contentReady` 和 `measureScene` 沿用宿主的稳定尺寸适配；同步且无视口依赖的根可省略两者。`validateScene` 由宿主校验自身状态类型；保存表单、错误、选择、步骤等完整语义状态。恢复使用普通同步 state setter，不用 transition 或发起业务请求。无需状态的场景传 `{ state: null, restore: () => {} }`。老的一参数桥接仍能加载，但缺少适配器的实例无法安全回收，第四次激活会给出错误而保留原输入。
+`contentReady` 和 `measureScene` 沿用宿主的稳定尺寸适配；同步且无视口依赖的根可省略两者。`validateScene` 由宿主校验自身状态类型；保存表单、错误、选择、步骤等完整语义状态。恢复使用普通同步 state setter，不用 transition 或发起业务请求。无需状态的场景传 `{ state: null, restore: () => {} }`。老的一参数桥接仍能加载；缺少状态适配器的实例在显式切换时快照失败，切换被阻止并保留原输入。
 
 4. 自定义模块/场景切换必须先 `await pool.saveAll()` 再更新路由/场景；错误保持当前场景并展示原因。流程目录和参考节点场景切换已接入。用客户端路由保留外层会话；整页导航结束内存会话。
 5. 重置调用 `pool.reset(stateKey)`，清快照后自动重新挂载默认状态。暂停、保存或恢复失败可重试；明确重置才允许丢弃旧值。

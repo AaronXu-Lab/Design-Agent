@@ -107,7 +107,7 @@ return <header className="ck-card-bar ck-drag">
 | `edge.tsx` | 圆角正交路径与统一样式的标签 |
 | `node.tsx` | 四类节点、入口小旗、info Dialog、重置场景、场景切换、出口（悬停去向线或提示）、nodrag 拖动命中区 |
 | `preview-pool.ts` / `preview-session.tsx` | 会话内自动激活、不限数量、内存快照、保存与重置 |
-| `preview-frame.tsx` | 点击激活的隔离 iframe，恢复确认与就绪骨架、独立渲染视口和动态展示区域、外部缩放 |
+| `preview-frame.tsx` | 自动激活的隔离 iframe，恢复确认与就绪骨架、独立渲染视口和动态展示区域、外部缩放 |
 | `preview-size.ts` | 无运行时依赖的尺寸消息类型、边界校验与 readiness 提交门槛，供消费者及测试共用 |
 | `preview-protocol.ts` | 同源尺寸、ready、snapshot、restore、reset 桥接；完整状态与独立视口可同时接入 |
 | `layout-client.ts` / `worker-import.d.ts` | 后台 ELK、有界布局缓存与 Worker 导入声明；路线细化仍在主线程 |
