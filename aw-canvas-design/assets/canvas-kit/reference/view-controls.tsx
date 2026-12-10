@@ -5,7 +5,7 @@ interface ICanvasViewControlsProps {
   /** 缩放比例，1 = 100%。 */
   zoom: number
   onZoomChange: (zoom: number) => void
-  /** 适配当前流程的全部内容；这是唯一会重新适配视口的入口，切换流程不会触发。 */
+  /** 适配当前页的全部内容，并保存该页的新视口。 */
   onZoomToFit: () => void
   /** 没有选中卡片时不传，Menu 里的对应项保持禁用。 */
   onZoomToSelection?: () => void

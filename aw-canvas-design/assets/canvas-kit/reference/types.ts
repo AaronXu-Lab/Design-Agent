@@ -26,6 +26,8 @@ export interface ICanvasNodeData<TTarget> extends Record<string, unknown> {
   variants?: ICanvasVariant<TTarget>[]
   /** 引用节点指向的流程 ID。 */
   link?: string
+  /** 引用节点在目标流程中的接续节点 ID。 */
+  linkNode?: string
 }
 export interface ICanvasNodeDef<TTarget> extends ICanvasNodeData<TTarget> { id: string }
 export interface ICanvasEdgeDef { id: string; source: string; target: string; label: string; kind: EEdgeKind }
@@ -55,7 +57,7 @@ export function flowChildren<TTarget>(flows: TCanvasFlows<TTarget>, parent?: str
 type TExtra<TTarget> = Pick<ICanvasNodeData<TTarget>, 'entry' | 'detail' | 'exits' | 'variants'>
 export const screen = <T>(id: string, title: string, target: T, extra: TExtra<T> = {}): ICanvasNodeDef<T> => ({ id, kind: ENodeKind.screen, title, target, ...extra })
 export const decision = <T>(id: string, title: string, extra: TExtra<T> = {}): ICanvasNodeDef<T> => ({ id, kind: ENodeKind.decision, title, ...extra })
-export const reference = <T>(id: string, title: string, link: string, extra: TExtra<T> = {}): ICanvasNodeDef<T> => ({ id, kind: ENodeKind.reference, title, link, ...extra })
+export const reference = <T>(id: string, title: string, link: string, linkNode: string, extra: TExtra<T> = {}): ICanvasNodeDef<T> => ({ id, kind: ENodeKind.reference, title, link, linkNode, ...extra })
 export const note = <T>(id: string, title: string, detail: string): ICanvasNodeDef<T> => ({ id, kind: ENodeKind.note, title, detail })
 export const edge = (source: string, target: string, label: string, kind = EEdgeKind.branch): ICanvasEdgeDef => ({ id: `${source}-${target}`, source, target, label, kind })
 export const mainEdge = (source: string, target: string, label: string) => edge(source, target, label, EEdgeKind.main)

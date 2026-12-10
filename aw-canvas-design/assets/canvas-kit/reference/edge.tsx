@@ -1,11 +1,14 @@
-import { BaseEdge, EdgeLabelRenderer, getSmoothStepPath, type Edge, type EdgeProps } from '@xyflow/react'
+import { BaseEdge, EdgeLabelRenderer, getSmoothStepPath, Position, type Edge, type EdgeProps } from '@xyflow/react'
 import type { EEdgeKind, EEdgeTone } from './types'
-import type { IEdgeRoute, IPoint } from './layout'
+import { LABEL_HEIGHT, labelWidth, type IEdgeRoute, type IPoint, type IRect } from './layout'
+import { routeExit } from './exit-route'
 
 export interface ICanvasEdgeData extends Record<string, unknown> {
   kind: EEdgeKind | 'peek'
-  /** 布局引擎的正交路线（拖动过的节点已由 rerouteOf 平移首末段）；为空时（悬停出口的临时线）画阶梯线。 */
+  /** 布局引擎的正交路线，拖动过的节点已应用偏移。 */
   route?: IEdgeRoute
+  /** 当前节点卡片的边界，用于出口预览的临时连线。 */
+  peekCards?: Record<string, IRect>
   /** 所在筛选或焦点下的呈现：强调、淡化或几乎隐去。 */
   tone: EEdgeTone
 }
@@ -33,7 +36,14 @@ export function roundedPath(points: IPoint[]) {
 /** 线型由画板按 kind 传入 style（颜色取 kit.css 的 --ck-edge-*），标签样式见 kit.css 的 .ck-edge-label。 */
 export default function CanvasEdge(props: EdgeProps<TCanvasEdge>) {
   const { data, label, markerEnd, style } = props
-  const route = data?.route
+  const { source, target, sourceX, sourceY, targetX, targetY, sourcePosition } = props
+  const cards = data?.peekCards
+  const route = cards ? routeExit(
+    { x: sourceX, y: sourceY }, { x: targetX, y: targetY }, sourcePosition === Position.Left ? -1 : 1,
+    Object.values(cards), Object.entries(cards).filter(([id]) => id !== source && id !== target).map(([, rect]) => rect),
+    { width: labelWidth(String(label ?? '')), height: LABEL_HEIGHT },
+  ) : data?.route
+  if (data?.kind === 'peek' && !route) return null
   const [fallback, labelX, labelY] = getSmoothStepPath(props)
   const path = route ? roundedPath(route.points) : fallback
   const box = route?.label

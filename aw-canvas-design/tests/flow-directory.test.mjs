@@ -6,12 +6,12 @@ const make = (label, extra = {}) => ({ label, kind: 'main', preview: { screen: l
 // 用户已确认的案例只作回归；产品名称、主流程数量不进入通用实现。
 const fixture = () => ({
   direct: make('直接连接'),
-  cloud: make('云端凭证'),
+  cloud: make('云端凭证', { nodes: [{ id: 'credentials-entry', kind: 'screen', title: '填写凭证' }] }),
   authorization: make('外部账号授权', { kind: 'subflow', parent: 'cloud' }),
   form: make('填写凭证', { kind: 'subflow', parent: 'cloud' }),
   multi: make('多项凭证', { kind: 'branch', parent: 'cloud' }),
   local: make('本地授权'),
-  combined: make('设备与云端凭证', { kind: 'branch', parent: 'local', nodes: [{ id: 'credentials', kind: 'reference', link: 'cloud' }] }),
+  combined: make('设备与云端凭证', { kind: 'branch', parent: 'local', nodes: [{ id: 'credentials', kind: 'reference', link: 'cloud', linkNode: 'credentials-entry' }] }),
   supplement: make('功能材料补充', { section: 'other' }),
   repair: make('异常修复', { section: 'other' }),
 })
@@ -28,7 +28,9 @@ test('confirmed example groups core goals and retains every original entry exact
   const entries = [...main.groups, ...other.groups].flatMap((g) => g.items)
   assert.deepEqual(entries.toSorted(), Object.keys(flows).toSorted())
   assert.deepEqual(flows, before) // preview targets and reference link survive; no cloned canvas
-  assert.equal(flows.combined.nodes[0].link, 'cloud')
+  const { link, linkNode } = flows.combined.nodes[0]
+  assert.equal(link, 'cloud')
+  assert.equal(flows[link].nodes.find(({ id }) => id === linkNode)?.title, '填写凭证')
   assert.deepEqual(['cloud', 'form', 'multi'].map((id) => flowKind(flows, id)), ['main', 'subflow', 'branch'])
 })
 

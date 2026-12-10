@@ -61,6 +61,8 @@ return <header className="ck-card-bar ck-drag">
 
 `directory.ts` 保留原 ID，按主流程/其他流程构建两级目录，拒绝悬空 parent、三级关系及从属项跨 Section；`sidebar.tsx` 保留首项主入口和全部缩进类型图标，无从属项直接导航。默认 Path / ArrowSquareOut / GitBranch 为 18px regular；换图标须语义等价且三类不同。`sectionLabels` 由宿主传入本地化标签，`icons` 也须遵守类型语义。组数计根任务，文件夹数量计主入口加从属入口。直达/切换目标时展开其父文件夹与 Section；URL、预览和返回仍由宿主回调管理。
 
+按[流程阅读顺序](../../references/workflow.md#流程阅读顺序仅-flow)声明同层流程和图内节点。`directory.ts` 保留同层声明顺序，`layout.ts` 使用节点声明顺序作为层内布局输入。
+
 `sidebar.html` 与 `canvas-shell.html` 使用另一个通用登录示例展示三类图标与两个任务 Section；具体已确认连接器案例仅见 [回归案例](../../tests/flow-directory.md)。这些静态标准件不提供实际业务路由，React 参考也不替代宿主 URL/返回/引用验收。
 
 ## 设计平铺接入
@@ -105,6 +107,9 @@ return <header className="ck-card-bar ck-drag">
 | `metrics.ts` | 连线指标自检，结果写到画板根节点的 `data-checks` |
 | `reroute.ts` | 拖动后只平移首末段的 `rerouteOf`，以及拖动几何自检 `checkDragGeometry` |
 | `edge.tsx` | 圆角正交路径与统一样式的标签 |
+| `viewport-storage.ts` | 按画布和 Page 保存浏览器会话视口 |
+| `node-offsets.ts` / `layout-storage.ts` | 按画布和 Page 保存手动节点偏移。如果入口替换浏览器存储，在顶层画布的隔离初始化中先调用 `captureCanvasLayoutStorage()`。 |
+| `exit-route.ts` | 按当前卡片边界为出口临时线和标签寻找空白通道 |
 | `node.tsx` | 四类节点、入口小旗、info Dialog、重置场景、场景切换、出口（悬停去向线或提示）、nodrag 拖动命中区 |
 | `preview-pool.ts` / `preview-session.tsx` | 会话内自动激活、不限数量、内存快照、保存与重置 |
 | `preview-frame.tsx` | 自动激活的隔离 iframe，恢复确认与就绪骨架、独立渲染视口和动态展示区域、外部缩放 |
@@ -114,7 +119,7 @@ return <header className="ck-card-bar ck-drag">
 | `preview-fixtures.example.ts` / `preview-routes.example.ts` / `preview-scene.example.tsx` | 合成状态、独立入口解析与共享展示夹具；宿主替换为真实展示组件 |
 | `sidebar.tsx` / `legend.tsx` | 目录与图例（通用 HTML 版；有设计系统时换成其组件） |
 | `view-controls.tsx` | 右下角 Canvas Control 预设：设计系统 `CanvasNavigation` + `CanvasMinimap`，缩略图向左展开，附加操作槽 |
-| `board.tsx` | 画板：首次进入适配全图、**切换流程保留视口**、右下 Canvas Control、筛选与聚焦、悬停出口的临时线、拖动 reroute、`data-checks` |
+| `board.tsx` | 画板：首次进入适配全图、**每页独立保存视口和节点偏移，刷新恢复**、右下 Canvas Control、筛选与聚焦、悬停出口的临时线、拖动 reroute、`data-checks` |
 | `flows.example.ts` / `canvas-page.example.tsx` | 示例流程与画布页路由（`?flow=`、`?preview=`、`?screen=`） |
 
 不要用父级 `visibility: hidden` 保留已访问流程的画板：画布库会在节点上写行内 `visibility`，其他流程的卡片会透出来。想加快加载，自动挂载全部预览，并在共享启动链路中跳过已验证与预览无关的副作用、合并重复测量；不另写会漂移的样式/主题入口。

@@ -14,12 +14,16 @@ import { ENodeKind, EEdgeFilter, EEdgeKind, EEdgeTone, type TCanvasFlows } from 
 import { LABEL_FONT_SIZE, MINOR_TITLE_FONT_SIZE, TITLE_FONT_SIZE, PORT_BASELINE, PORT_GAP, compactKind, estimateSize, type IFlowLayout, type IPoint, type IRect, type ISize } from './layout'
 import { checkLayout, countViolations } from './metrics'
 import { rerouteOf } from './reroute'
+import { useCanvasNodeOffsets } from './node-offsets'
+import { MAX_VIEWPORT_ZOOM, MIN_VIEWPORT_ZOOM, readViewport, saveViewport } from './viewport-storage'
 
 interface ICanvasBoardProps<TTarget> {
   /** 目录顶部显示的画布名，如「登录流程画布」。 */
   title: string
   flows: TCanvasFlows<TTarget>
   flow: string
+  /** 同一路径挂载多张画布时，用稳定 ID 区分各画布的视口。 */
+  viewportScope?: string
   onFlowChange: (flow: string) => void
   /** 节点预览地址：通常是 `/<业务路由>/design-canvas?screen=...`。 */
   previewSrc: (target: TTarget) => string
@@ -30,12 +34,6 @@ interface ICanvasBoardProps<TTarget> {
   sectionLabels?: Partial<Record<'main' | 'other', string>>
 }
 interface ILayoutState { result: IFlowLayout; sizes: Record<string, ISize> }
-
-/**
- * 切换流程（页面）时保留视口：画板按流程重新挂载，上一次的平移与缩放存在这里，
- * 新流程首次布局完成后原样套用，不再默认缩放到适配全图；只有「适配全图」才重新适配。
- */
-let keptViewport: Viewport | undefined
 
 const nodeTypes = { card: CanvasNode }
 const edgeTypes = { routed: CanvasEdge }
@@ -58,9 +56,11 @@ const moved = (offset?: IPoint) => Boolean(offset && (offset.x || offset.y))
  * 画布库会在节点上写行内 visibility，其他流程的卡片会透出来。
  */
 export default function CanvasBoard<TTarget>(props: ICanvasBoardProps<TTarget>) {
-  return <PreviewSession><CanvasBoardContent {...props} /></PreviewSession>
+  const viewportScope = props.viewportScope ?? window.location.pathname
+  const pageKey = JSON.stringify([viewportScope, props.flow])
+  return <PreviewSession><CanvasBoardContent key={pageKey} {...props} pageKey={pageKey} /></PreviewSession>
 }
-function CanvasBoardContent<TTarget>({ title, flows, flow, onFlowChange, previewSrc, onPreviewFlow, icons, groupLabels, sectionLabels }: ICanvasBoardProps<TTarget>) {
+function CanvasBoardContent<TTarget>({ title, flows, flow, pageKey, onFlowChange, previewSrc, onPreviewFlow, icons, groupLabels, sectionLabels }: ICanvasBoardProps<TTarget> & { pageKey: string }) {
   const pool = usePreviewPool()
   const [navigationError, setNavigationError] = useState('')
   const navigate = useCallback((next: string) => {
@@ -84,13 +84,15 @@ function CanvasBoardContent<TTarget>({ title, flows, flow, onFlowChange, preview
     return { id, type: 'card', dragHandle: DRAG_HANDLE, position: { x: 0, y: 0 }, data: { ...data, minHeight, exitTargets } }
   }))
   const [layout, setLayout] = useState<ILayoutState>()
-  const [offsets, setOffsets] = useState<Record<string, IPoint>>({})
-  const [viewport, setViewport] = useState<Viewport | undefined>(keptViewport)
+  const { offsets, applyNodeOffsets, resetOffsets } = useCanvasNodeOffsets(pageKey, definition.nodes)
+  const [initialViewport] = useState(() => readViewport(pageKey))
+  const [viewport, setViewport] = useState(initialViewport)
+  const pendingViewport = useRef<Viewport>(undefined)
   const [moving, setMoving] = useState(false)
   const instance = useRef<ReactFlowInstance<TCanvasNode<TTarget>, TCanvasEdge>>(undefined)
   const frame = useRef<HTMLDivElement>(null)
   // 用户平移或缩放前，默认视口随实测尺寸的重新布局一起更新。
-  const userMoved = useRef(false)
+  const userMoved = useRef(!!initialViewport)
   const sizes = Object.fromEntries(nodes.map((node) => [node.id, node.measured?.width && node.measured.height
     ? { width: Math.round(node.measured.width), height: Math.round(node.measured.height) } : estimateSize(node.data.kind)]))
   const sizeKey = JSON.stringify(sizes)
@@ -111,17 +113,23 @@ function CanvasBoardContent<TTarget>({ title, flows, flow, onFlowChange, preview
     return () => { current = false; window.clearTimeout(timer) }
   }, [definition, sizeKey])
 
-  // 有保留的视口时首次布局完成就原样套用（无动画）并视为用户已定视口；否则按布局结果、目录收起 / 展开和窗口尺寸适配。
-  const restored = useRef(false)
+  function persistViewport() {
+    if (!pendingViewport.current) return
+    saveViewport(pageKey, pendingViewport.current)
+    pendingViewport.current = undefined
+  }
+  useEffect(() => {
+    const persist = () => persistViewport()
+    window.addEventListener('pagehide', persist)
+    return () => {
+      window.removeEventListener('pagehide', persist)
+      persist()
+    }
+  }, [pageKey])
+
+  // 无记录的 Page 首次适配本页，已恢复的视口保留。
   useEffect(() => {
     if (!layout) return
-    if (!restored.current) {
-      restored.current = true
-      if (keptViewport && instance.current) {
-        userMoved.current = true
-        void instance.current.setViewport(keptViewport, { duration: 0 })
-      }
-    }
     if (!userMoved.current) placeViewport(layout.result, layout.sizes)
     const refit = () => { if (!userMoved.current) placeViewport(layout.result, layout.sizes) }
     window.addEventListener('resize', refit)
@@ -160,10 +168,7 @@ function CanvasBoardContent<TTarget>({ title, flows, flow, onFlowChange, preview
   }
 
   function changeNodes(changes: NodeChange<TCanvasNode<TTarget>>[]) {
-    const positions = layout?.result.positions
-    const drags = changes.flatMap((change) => change.type === 'position' && change.position && positions?.[change.id]
-      ? [[change.id, { x: change.position.x - positions[change.id].x, y: change.position.y - positions[change.id].y }] as const] : [])
-    if (drags.length) setOffsets((current) => ({ ...current, ...Object.fromEntries(drags) }))
+    applyNodeOffsets(changes, layout?.result.positions)
     setNodes((current) => applyNodeChanges(changes, current))
   }
 
@@ -207,7 +212,10 @@ function CanvasBoardContent<TTarget>({ title, flows, flow, onFlowChange, preview
   const edges: TCanvasEdge[] = peek ? [...flowEdges, {
     id: 'peek', source: peek.source, target: peek.target,
     sourceHandle: backward ? 'back-source' : 'source', targetHandle: backward ? 'back-target' : 'target', type: 'routed', label: peek.label, selectable: false,
-    data: { kind: 'peek', tone: EEdgeTone.strong }, style: PEEK_STYLE,
+    data: {
+      kind: 'peek', tone: EEdgeTone.strong,
+      peekCards: layout && Object.fromEntries(positioned.map(({ id, position }) => [id, { ...position, ...layout.sizes[id] }])),
+    }, style: PEEK_STYLE,
     markerEnd: { type: MarkerType.ArrowClosed, width: 16, height: 16, markerUnits: 'userSpaceOnUse', color: PEEK_STYLE.stroke },
   }] : flowEdges
   const adjusted = Object.values(offsets).some(moved)
@@ -232,10 +240,15 @@ function CanvasBoardContent<TTarget>({ title, flows, flow, onFlowChange, preview
       <div ref={frame} style={{ position: 'relative', flex: 1, minWidth: 0, opacity: layout ? 1 : 0 }}>
         <ReactFlow
           nodes={positioned} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes}
+          defaultViewport={initialViewport}
           onInit={(value) => { instance.current = value }} onMoveStart={(event) => { setMoving(true); if (event) userMoved.current = true }}
-          onMove={(_, next) => { keptViewport = next; setViewport(next) }} onMoveEnd={() => setMoving(false)}
+          onMove={(_, next) => {
+            if (layout) pendingViewport.current = next
+            setViewport(next)
+          }}
+          onMoveEnd={() => { persistViewport(); setMoving(false) }}
           onPaneClick={clearSelection} multiSelectionKeyCode={null} onNodesChange={changeNodes}
-          minZoom={0.1} maxZoom={2.5} nodesDraggable nodeDragThreshold={2} nodesConnectable={false} deleteKeyCode={null}
+          minZoom={MIN_VIEWPORT_ZOOM} maxZoom={MAX_VIEWPORT_ZOOM} nodesDraggable nodeDragThreshold={2} nodesConnectable={false} deleteKeyCode={null}
           panOnDrag panOnScroll zoomOnScroll={false} zoomActivationKeyCode={['Meta', 'Control']} selectionOnDrag={false}
           proOptions={{ hideAttribution: true }}
         >
@@ -251,7 +264,7 @@ function CanvasBoardContent<TTarget>({ title, flows, flow, onFlowChange, preview
           onViewportChange={(rect) => { userMoved.current = true
             void instance.current?.setViewport({ zoom: viewport.zoom, x: -rect.x * viewport.zoom, y: -rect.y * viewport.zoom }, { duration: 0 }) }}
           isInteracting={moving}
-          extra={adjusted && <Button size="sm" variant="ghost" contentType="icon" aria-label="重置布局" title="重置布局" onClick={() => setOffsets({})}><ArrowCounterClockwiseIcon /></Button>} />}
+          extra={adjusted && <Button size="sm" variant="ghost" contentType="icon" aria-label="重置布局" title="重置布局" onClick={resetOffsets}><ArrowCounterClockwiseIcon /></Button>} />}
       </div>
       {navigationError && <p role="alert" className="ck-preview-error">{navigationError}</p>}
       <CanvasLegend />

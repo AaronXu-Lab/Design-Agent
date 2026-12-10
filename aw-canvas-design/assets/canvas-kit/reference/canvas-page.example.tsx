@@ -62,6 +62,6 @@ function CanvasPageContent() {
   </main>
   const requestedFlow = params.get('flow') ?? ''
   const flow = Object.hasOwn(FLOWS, requestedFlow) ? requestedFlow : 'main'
-  return <><CanvasBoard key={flow} title="登录流程画布" flows={FLOWS} flow={flow} previewSrc={previewSrc}
+  return <><CanvasBoard title="登录流程画布" flows={FLOWS} flow={flow} previewSrc={previewSrc}
     onFlowChange={next => go(`flow=${next}`)} onPreviewFlow={next => go(`preview=${next}`)} />{error && <p role="alert">{error}</p>}</>
 }

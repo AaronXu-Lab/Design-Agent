@@ -2,7 +2,7 @@
 name: aw-canvas-design
 description: "Use an interactive canvas of real components to review business flows or tile pages, Dialogs, and Sheets for aligned design comparison, with isolated previews and explicit coverage. Not for plain flowcharts or styling a single dialog."
 metadata:
-  version: "1.19.2"
+  version: "1.24.0"
   author: "aaron_xu"
   creation_context: "源于在 ADM 画布中并列操作真实弹窗、分支与结果并通过评论迭代的实践，将可复用画布基础设施与多弹层业务设计分离，支持流程审查与设计平铺比较，以及不同业务和技术栈。"
 ---
@@ -39,6 +39,10 @@ metadata:
 ## 红线
 
 画布、独立预览与实际页面共用同一展示组件和样式，交互预览隔离状态与副作用，不用截图或重复 UI 代替（[共享展示契约](references/workflow.md#从初始化建立同一套展示代码)）。画布认可不授权业务迁移，只有用户明确要求应用时才接入实际入口。
+
+流程验收要求所有可见连线及标签避开节点卡片。实测常驻线，以及出口悬停和键盘聚焦时的临时回指线。[连线指标](references/initialization.md#连线指标)
+
+新建和更新可拖拽画布时，必须按 Page 保存手动调整的节点位置。刷新或切回 Page 时恢复，「重置布局」只清除当前页的节点位置调整。[画布与视口](references/canvas-presentation.md#画布与视口)
 
 下图概览初始化复用、两种模式、设计闭环与迁移门槛，文本工作流为事实源。
 
