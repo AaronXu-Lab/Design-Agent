@@ -53,6 +53,6 @@
 ## 当前分类基线
 
 - 设计 · Agent：`aw-design-orchestrator`、`aw-design-shaping`、`aw-component-advisor`、`aw-ux-info-redundancy-audit`、`aw-flow-completeness-audit`、`aw-task-walkthrough`、`aw-wording-reviewer`
-- 散兵：`aw-design-system-gallery`、`aw-design-fake`、`aw-find-and-port-ui-component`、`aw-canvas-design`、`aw-block-stage`。用于主流程之外可独立调用的设计工具。
+- 散兵：`aw-design-system-gallery`、`aw-design-fake`、`aw-find-and-port-ui-component`、`aw-canvas-design`、`aw-blocks`。用于主流程之外可独立调用的设计工具。
 - 不再维护：无。
 - 其他设计支撑与元 Skill 依赖保留在 `AaronXu-Lab/AaronSkill`，按需单独安装。
