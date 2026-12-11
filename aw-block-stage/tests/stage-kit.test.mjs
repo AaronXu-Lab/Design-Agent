@@ -1,73 +1,125 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { elementKey, groupBlock, groupSelection, moveNode, removeSelection, shapeOf, ungroupNode, insertAfter, findNode } from '../assets/stage-kit/core/tree.ts'
-import { addBlock, editBlock, validate, structureText, handoffMarkdown, presetOf, typeOf } from '../assets/stage-kit/core/grammar.ts'
+import { elementKey, groupBlock, groupSelection, moveNode, removeSelection, shapeOf, ungroupBlock, ungroupNode, findNode } from '../assets/stage-kit/core/tree.ts'
+import { addAt, toolbarItems, editBlock, validate, structureText, handoffMarkdown, presetOf, visibleChildren } from '../assets/stage-kit/core/grammar.ts'
 import { createStageStore } from '../assets/stage-kit/core/store.ts'
-import { formActions, formPresets, createFormSection, createQuickInput } from '../assets/stage-kit/examples/form-actions.grammar.ts'
+import { formActions, formPresets, createSection, createDivider, createUnit } from '../assets/stage-kit/examples/form-actions.grammar.ts'
 import { listItem, listPresets } from '../assets/stage-kit/examples/list-item.grammar.ts'
 
 const g = formActions
 const memory = () => { const data = new Map(); return { getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value), data } }
+const kinds = node => node.children.map(child => child.kind)
 
-test('types are inferred from content and every preset validates', () => {
+test('every preset validates, and each kind of break is reported', () => {
   for (const make of Object.values(formPresets)) assert.deepEqual(validate(g, make()), [])
   for (const make of Object.values(listPresets)) assert.deepEqual(validate(listItem, make()), [])
-  assert.equal(typeOf(g, createQuickInput()), 'quick')
-  assert.equal(typeOf(g, createFormSection({ elements: ['field', 'button-fill'] })), 'invalid')
+  const reasons = tree => validate(g, tree).map(issue => issue.reason)
+  assert.deepEqual(reasons(createUnit('form', ['field'])), ['root'])
+  assert.deepEqual(reasons(createSection(createUnit('form', ['button-fill']))), ['elements'])
+  assert.deepEqual(reasons(createSection(createUnit('quick', ['button-fill', 'field-bare']))), ['whole'])
+  assert.deepEqual(reasons(createSection(createUnit('form', ['field']), createDivider(), createSection())), ['dividerPlace'])
+  assert.deepEqual(reasons(createSection({ ...createUnit('nope', []) })), ['kind'])
+  assert.deepEqual(reasons({ ...createSection(), elements: ['field'] }), ['sectionElements'])
 })
 
-test('a form never takes a button, labeled or not; the composite comes only from its own item', () => {
-  assert.equal(addBlock(g, createFormSection({ elements: ['field'] }), 'button'), 'buttonNeedsSection')
-  assert.equal(addBlock(g, createFormSection({ elements: ['field-bare'] }), 'button'), 'buttonNeedsSection')
-  assert.equal(addBlock(g, createQuickInput(), 'field'), 'compositeFull')
-  assert.equal(addBlock(g, createFormSection({ elements: ['button-fill'] }), 'field'), 'fieldNeedsSection')
-  assert.equal(addBlock(g, createFormSection(), 'button'), null)
-  assert.equal(addBlock(g, createFormSection({ elements: ['field'] }), 'section'), 'hasElements')
-  assert.equal(addBlock(g, createFormSection({ kind: 'divider' }), 'field'), 'divider')
-  // Without the specific reason, the generic result check still refuses. / 没有具体原因时，通用结果检查仍会拒绝。
-  const plain = { ...g, elementBlock: undefined }
-  assert.equal(addBlock(plain, createFormSection({ elements: ['field-bare'] }), 'button'), 'formsComposite')
+test('sibling adds go after the focus, child adds go inside it', () => {
+  const root = formPresets.single()
+  const [form, buttons] = root.children
+  // The root has no siblings; its children are blocks. / 根没有同级；子级是积木。
+  assert.deepEqual(addAt(g, root, root.id, 'section', 'after'), { block: 'rootSibling' })
+  const inRoot = addAt(g, root, root.id, 'quick', 'inside')
+  assert.deepEqual(kinds(inRoot.tree), ['form', 'buttons', 'quick'])
+  // A sibling block follows a unit; a unit takes no child blocks. / 同级积木跟在单位之后；单位不接受子级积木。
+  assert.deepEqual(kinds(addAt(g, root, form.id, 'custom', 'after').tree), ['form', 'custom', 'buttons'])
+  assert.deepEqual(addAt(g, root, form.id, 'section', 'inside'), { block: 'notSection' })
+  // Element items go into the unit that takes them. / 元素项放进接受它的单位。
+  assert.deepEqual(addAt(g, root, root.id, 'field', 'inside'), { block: 'needs-form' })
+  assert.deepEqual(addAt(g, root, form.id, 'button', 'inside'), { block: 'needs-buttons' })
+  assert.deepEqual(addAt(g, inRoot.tree, inRoot.key, 'field', 'inside'), { block: 'needs-form' })
+  const select = addAt(g, root, form.id, 'select', 'inside')
+  assert.deepEqual(findNode(select.tree, form.id).elements, ['field', 'field', 'select'])
+  assert.equal(select.key, form.id)
+  // A sibling element goes right after the focused element and takes the selection. / 同级元素紧跟焦点元素之后并获得选择。
+  const sibling = addAt(g, root, elementKey(form.id, 0), 'select', 'after')
+  assert.deepEqual(findNode(sibling.tree, form.id).elements, ['field', 'select', 'field'])
+  assert.equal(sibling.key, elementKey(form.id, 1))
+  // The card already has a Fill, so a new button is Ghost. / 卡片已有 Fill，新按钮为 Ghost。
+  assert.deepEqual(findNode(addAt(g, root, buttons.id, 'button', 'inside').tree, buttons.id).elements, ['button-fill', 'button-ghost', 'button-ghost'])
+  // Sections nest as children, or follow as siblings. / Section 作为子级嵌套，或作为同级跟随。
+  const nested = addAt(g, root, root.id, 'section', 'inside')
+  assert.deepEqual(kinds(findNode(addAt(g, nested.tree, nested.key, 'section', 'inside').tree, nested.key)), ['section'])
+  assert.deepEqual(kinds(addAt(g, nested.tree, nested.key, 'section', 'after').tree), ['form', 'buttons', 'section', 'section'])
 })
 
-test('grouping and other edits cannot create a composite implicitly', () => {
-  const buttons = createFormSection({ elements: ['button-fill', 'button-ghost'] })
-  const root = createFormSection({ children: [buttons] })
-  const keys = [elementKey(buttons.id, 1)]
-  assert.equal(groupBlock(root, keys), null)
-  const grouped = groupSelection(root, keys, createFormSection())
-  assert.equal(editBlock(g, root, grouped), null)
-  assert.equal(findNode(grouped, buttons.id).children.length, 2)
-  // A tree whose split would yield [field-bare, button-fill] is refused. / 拆分会得到 [field-bare, button-fill] 的树被拒绝。
-  const forged = createFormSection({ children: [createFormSection({ elements: ['field-bare'] })] })
-  const after = insertAfter(forged, forged.children[0].id, createFormSection({ elements: ['field-bare', 'button-fill'] }))
-  assert.equal(editBlock(g, forged, after), 'formsComposite')
-  // Adding the composite from its own item is the one allowed path, so it skips this guard by design.
-  assert.equal(editBlock(g, after, after), null)
+test('the toolbar offers each focus its sibling and child items', () => {
+  const root = formPresets.single()
+  const [form] = root.children
+  const quick = createUnit('quick', ['field-bare', 'button-fill'])
+  const withQuick = createSection(quick)
+  assert.deepEqual(toolbarItems(g, root, root.id), { sibling: ['section', 'divider', 'form', 'buttons', 'quick', 'custom'], child: ['section', 'form', 'buttons', 'quick', 'custom'] })
+  assert.deepEqual(toolbarItems(g, root, form.id).child, ['field', 'select'])
+  assert.deepEqual(toolbarItems(g, root, elementKey(form.id, 0)), { sibling: ['field', 'select'], child: [] })
+  assert.deepEqual(toolbarItems(g, withQuick, quick.id).child, [])
 })
 
-test('reordering a composite or mixing content is refused by validation', () => {
-  const quick = createQuickInput()
-  const root = createFormSection({ children: [quick] })
-  const [moved] = moveNode(root, elementKey(quick.id, 1), elementKey(quick.id, 0), 'before')
-  assert.equal(editBlock(g, root, moved), 'invalid')
-  const mixed = { ...root, elements: ['field'] }
-  assert.deepEqual(validate(g, mixed).map(issue => issue.reason), ['mixed'])
+test('a Divider stands only between Sections', () => {
+  const root = formPresets.single()
+  assert.deepEqual(addAt(g, root, root.children[0].id, 'divider', 'after'), { block: 'dividerPlace' })
+  assert.deepEqual(addAt(g, root, root.children[1].id, 'divider', 'after'), { block: 'dividerPlace' })
+  const quick = formPresets.quick()
+  // With the Divider focused, a new Section goes right after it. / 选中 Divider 时，新 Section 紧跟在它之后。
+  const added = addAt(g, quick, quick.children[1].id, 'section', 'after')
+  assert.deepEqual(kinds(added.tree), ['section', 'divider', 'section', 'section'])
+  // Two Dividers side by side are refused; between the last two Sections one fits. / 两个 Divider 相邻被拒绝；最后两个 Section 之间可以放一个。
+  assert.deepEqual(addAt(g, added.tree, quick.children[1].id, 'divider', 'after'), { block: 'dividerPlace' })
+  assert.deepEqual(kinds(addAt(g, added.tree, added.key, 'divider', 'after').tree), ['section', 'divider', 'section', 'divider', 'section'])
+  // Outside the editor a Divider without content on both sides is hidden. / 编辑器外，两侧没有内容的 Divider 不显示。
+  const dangling = createSection(createSection(createUnit('form', ['field'])), createDivider(), createSection())
+  assert.deepEqual(visibleChildren(g, dangling).map(child => child.kind), ['section'])
 })
 
-test('moves stay among siblings and group, ungroup and remove round-trip', () => {
-  const a = createFormSection({ elements: ['field'] }), b = createFormSection({ elements: ['button-fill'] })
-  const root = createFormSection({ children: [a, b] })
-  const [swapped, key] = moveNode(root, b.id, a.id, 'before')
-  assert.deepEqual(swapped.children.map(child => child.id), [b.id, a.id])
-  assert.equal(key, b.id)
-  assert.equal(moveNode(root, elementKey(a.id, 0), elementKey(b.id, 0), 'after')[0], root)
-  const group = createFormSection()
-  const grouped = groupSelection(root, [a.id, b.id], group)
-  assert.equal(grouped.children.length, 1)
-  assert.equal(shapeOf(ungroupNode(grouped, group.id)), shapeOf(root))
-  assert.equal(removeSelection(root, [a.id, elementKey(b.id, 0)]).children.length, 1)
+test('grouping wraps sibling nodes in a new Section; elements stay in their unit', () => {
+  const root = formPresets.single()
+  const [form, buttons] = root.children
+  assert.equal(groupBlock(root, []), 'empty')
+  assert.equal(groupBlock(root, [elementKey(form.id, 0)]), 'elements')
   assert.equal(groupBlock(root, [root.id]), 'root')
-  assert.equal(groupBlock(root, [a.id, elementKey(b.id, 0)]), 'mixed')
+  const nested = createSection(createSection(createUnit('form', ['field'])), createUnit('buttons', ['button-fill']))
+  assert.equal(groupBlock(nested, [nested.children[0].children[0].id, nested.children[1].id]), 'parents')
+  const wrapper = createSection()
+  const grouped = groupSelection(root, [form.id, buttons.id], wrapper)
+  assert.deepEqual(kinds(grouped), ['section'])
+  assert.deepEqual(kinds(findNode(grouped, wrapper.id)), ['form', 'buttons'])
+  assert.equal(editBlock(g, grouped), null)
+  assert.equal(ungroupBlock(grouped, [form.id]), 'notSection')
+  assert.equal(ungroupBlock(grouped, [grouped.id]), 'root')
+  assert.equal(shapeOf(ungroupNode(grouped, wrapper.id)), shapeOf(root))
+})
+
+test('ungroup, remove and move that would put a Divider next to a unit are refused', () => {
+  // Ungrouping the first Section of [Section[form, buttons], Divider, Section]. / 解组 [Section[form, buttons], Divider, Section] 的第一个 Section。
+  const first = createSection(createUnit('form', ['field']), createUnit('buttons', ['button-fill']))
+  const a = createSection(first, createDivider(), createSection(createUnit('buttons', ['button-outline'])))
+  assert.equal(editBlock(g, ungroupNode(a, first.id)), 'dividerPlace')
+  // Removing the middle Section of [unit, Section, Divider, Section]. / 删除 [unit, Section, Divider, Section] 中间的 Section。
+  const middle = createSection(createUnit('buttons', ['button-fill']))
+  const b = createSection(createUnit('form', ['field']), middle, createDivider(), createSection(createUnit('buttons', ['button-outline'])))
+  assert.equal(editBlock(g, removeSelection(b, [middle.id])), 'dividerPlace')
+  const [moved] = moveNode(b, b.children[0].id, b.children[1].id, 'after')
+  assert.equal(editBlock(g, moved), 'dividerPlace')
+  // A whole unit cannot be reordered from inside. / 整体单位不能从内部换序。
+  const quick = createUnit('quick', ['field-bare', 'button-fill'])
+  const c = createSection(quick)
+  assert.equal(editBlock(g, moveNode(c, elementKey(quick.id, 1), elementKey(quick.id, 0), 'before')[0]), 'whole')
+})
+
+test('a unit rule from the grammar holds: a list text unit starts with its one title', () => {
+  const root = listPresets.standard()
+  const text = root.children[1]
+  assert.deepEqual(addAt(listItem, root, root.id, 'meta', 'inside'), { block: 'needs-text' })
+  assert.ok(!('block' in addAt(listItem, root, text.id, 'meta', 'inside')))
+  const [moved] = moveNode(root, elementKey(text.id, 1), elementKey(text.id, 0), 'before')
+  assert.equal(editBlock(listItem, moved), 'unitInvalid')
 })
 
 test('presets are detected by id-free shape', () => {
@@ -82,14 +134,24 @@ test('structure and handoff write variable names, list only used variables in ca
   assert.equal(text, [
     'Actions',
     '  form (gap form-gap): input+Label, input+Label',
-    '  ↕ section-gap',
+    '  ↕ block-gap',
     '  buttons (gap 4, consent consent-gap above): button(fill), button(ghost)',
   ].join('\n'))
-  assert.deepEqual([...used].sort(), ['consent-gap', 'form-gap', 'section-gap'])
+  assert.deepEqual([...used].sort(), ['block-gap', 'consent-gap', 'form-gap'])
+  assert.equal(structureText(g, formPresets.quick()).text, [
+    'Actions',
+    '  section',
+    '    quick (gap quick-input-gap): input, button(fill)',
+    '  ↕ divider-gap',
+    '  divider',
+    '  ↕ divider-gap',
+    '  section',
+    '    buttons (gap 4): button(outline), button(outline)',
+  ].join('\n'))
   const markdown = handoffMarkdown({ title: 'Sign-in Card', reference: { label: 'Reference: ', url: 'https://example.test/stage' }, notes: ['note'], settings: { height: 'auto' }, variables: g.variables, used, structure: text })
-  assert.match(markdown, /^# Sign-in Card\n\n> Reference: https:\/\/example.test\/stage\n> note\n\n---\n\n```text\nheight: auto\n\nform-gap: 20\nconsent-gap: 12\nsection-gap: 24\n\nActions/)
-  const row = structureText(listItem, listPresets.standard()).text
-  assert.match(row, /^Item row\n  media: avatar\n  ↔ slot-gap\n  text \(gap text-gap\): title, description/)
+  assert.match(markdown, /^# Sign-in Card\n\n> Reference: https:\/\/example.test\/stage\n> note\n\n---\n\n```text\nheight: auto\n\nform-gap: 20\nconsent-gap: 12\nblock-gap: 24\n\nActions/)
+  const row = structureText(listItem, listPresets.stacked()).text
+  assert.equal(row, ['Item row', '  media: icon', '  ↔ slot-gap', '  section', '    text (gap text-gap): title, description', '    ↕ stack-gap', '    actions (gap action-gap): button, button'].join('\n'))
 })
 
 test('the store keeps only changed variables, ignores invalid caches and drops legacy variables', () => {
@@ -98,24 +160,15 @@ test('the store keeps only changed variables, ignores invalid caches and drops l
     initial: () => ({ tree: formPresets.single(), variables: { ...g.variables }, settings: { height: 'auto' } }),
     isTree: value => value != null && typeof value === 'object' && Array.isArray(value.children) && validate(g, value).length === 0 }
   const store = createStageStore(options)
-  store.update(current => ({ ...current, variables: { ...current.variables, 'section-gap': 28 } }))
-  assert.deepEqual(JSON.parse(storage.data.get('stage:v2')).variables, { 'section-gap': 28 })
-  assert.equal(createStageStore(options).get().variables['section-gap'], 28)
-  storage.setItem('stage:v2', JSON.stringify({ tree: { children: [{ elements: ['field', 'button-fill'], children: [] }] }, variables: {} }))
+  store.update(current => ({ ...current, variables: { ...current.variables, 'block-gap': 28 } }))
+  assert.deepEqual(JSON.parse(storage.data.get('stage:v2')).variables, { 'block-gap': 28 })
+  assert.equal(createStageStore(options).get().variables['block-gap'], 28)
+  // A cached Divider next to a unit is invalid, so the default tree is used. / 缓存中 Divider 挨着单位属于非法，改用默认树。
+  storage.setItem('stage:v2', JSON.stringify({ tree: createSection(createUnit('form', ['field']), createDivider()), variables: {} }))
   assert.equal(shapeOf(createStageStore(options).get().tree), shapeOf(formPresets.single()))
   const legacy = memory()
   legacy.setItem('stage:v1', JSON.stringify({ tree: formPresets.quick(), variables: { 'section-gap': 40 } }))
   const migrated = createStageStore({ ...options, storage: legacy }).get()
   assert.equal(shapeOf(migrated.tree), shapeOf(formPresets.quick()))
   assert.equal(migrated.variables['section-gap'], 24)
-})
-
-test('presets and composite items may add composites, but validation always applies', () => {
-  const blank = formPresets.blank()
-  assert.equal(editBlock(g, blank, formPresets.quick()), 'formsComposite')
-  assert.equal(editBlock(g, blank, formPresets.quick(), { allowNewComposites: true }), null)
-  // A root that holds elements cannot also take a composite Section after it. / 直接容纳元素的根不能再接一个复合件 Section。
-  const fielded = { ...blank, elements: ['field'] }
-  const mixed = insertAfter(fielded, fielded.id, createQuickInput())
-  assert.equal(editBlock(g, fielded, mixed, { allowNewComposites: true }), 'invalid')
 })

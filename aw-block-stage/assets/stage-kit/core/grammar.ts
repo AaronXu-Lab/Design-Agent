@@ -1,127 +1,160 @@
 /*
- * The grammar is the only project-specific part of the logic: which elements exist, which element mixes make a
- * valid Section type, which types are composites, and which spacing variable each gap uses. Everything else
- * (add, group, move, validation, layout steps, handoff) is derived here from it, so a rule is written once and
- * the same function disables a control, explains why, and validates an imported tree.
- * 语法是逻辑中唯一与项目相关的部分：有哪些元素、哪些元素组合构成合法的 Section 类型、哪些类型是复合件、每个间距用哪个变量。
- * 添加、打组、移动、校验、间距步骤与交接都在这里由它推导，因此每条规则只写一次，同一个函数既禁用控件、说明原因，也校验导入的树。
+ * The grammar is the only project-specific part of the logic: which units exist, which element items each takes,
+ * which units are whole, where a Divider may stand, and which spacing variable each gap uses. Everything else (add,
+ * group, move, validation, layout, handoff) is derived here from it, so a rule is written once and the same function
+ * disables a control, explains why, and validates an imported or cached tree.
+ * 语法是逻辑中唯一与项目相关的部分：有哪些单位、每种单位接受哪些元素、哪些单位是整体、Divider 能放在哪里、每个间距用哪个变量。
+ * 添加、打组、移动、校验、排版与交接都在这里由它推导，因此每条规则只写一次，同一个函数既禁用控件、说明原因，也校验导入或缓存的树。
  */
-import type { StageNode } from './tree.ts'
+import { createNode, elementKey, findNode, insertAfter, insertInside, isDivider, isSection, parseElementKey, updateNode, type StageNode } from './tree.ts'
 
-/** A gap is a named spacing variable, read at render time, or a per-Section setting value. / 间距是渲染时读取的命名变量，或 Section 级设置值。 */
+/** A gap is a named spacing variable, read at render time, or a per-unit setting value. / 间距是渲染时读取的命名变量，或单位级设置值。 */
 export type Gap<V extends string> = { variable: V } | { value: number }
-export type StructuralType = 'group' | 'empty' | 'divider'
-export type Verdict<T extends string> = T | 'invalid'
 
-export interface Grammar<E extends string, P, T extends string, V extends string, I extends string> {
+export interface UnitSpec<E extends string, P, I extends string> {
+  /** Element items added inside this unit; may be empty, as for a media slot switched only in properties. / 可添加到该单位中的元素项；可以为空，例如只在属性中切换的媒体槽位。 */
+  accepts: readonly I[]
+  /** A whole unit, such as a quick input, keeps exactly its initial elements and is selected only as a whole. / 整体单位（如快速输入）始终只有初始元素，只能整体选中。 */
+  whole?: boolean
+  /** Elements a new unit starts with. / 新单位的初始元素。 */
+  initial(root: StageNode<E, P>): E[]
+  /** Whether an element belongs here, in any variant a property can switch it to. / 元素是否属于该单位，包括属性可切换出的任何变体。 */
+  allows(element: E): boolean
+  /** Whether the elements form a valid unit, such as "starts with one title"; all valid when omitted. / 元素是否构成合法的单位，如「以唯一标题开头」；省略时都合法。 */
+  valid?(elements: readonly E[]): boolean
+}
+
+export interface Grammar<E extends string, P, U extends string, V extends string, I extends string> {
   /** Name of the root in paths and the handoff, such as `Actions`. / 根在路径与交接中的名称，如 `Actions`。 */
   rootName: string
-  defaultProps(): P
-  /** Type of a Section that holds elements; `invalid` when the mix matches no type. / 容纳元素的 Section 的类型；组合不合法时为 `invalid`。 */
-  typeOfElements(elements: readonly E[], props: P): Verdict<T>
-  /*
-   * Composite types are units such as a quick input (one unlabeled field bound to one CTA). They are added whole
-   * from their own item and never formed by adding, grouping, moving or editing ordinary elements.
-   * 复合类型是快速输入这类整体（一个无 Label 输入绑定一个 CTA）。只能从专用入口整体添加，不能经由添加、打组、移动或修改普通元素拼出来。
-   */
-  composites: Partial<Record<T, () => E[]>>
-  /** The element an add item creates in `node`, such as Fill for the first button and Ghost after it. / 添加项在 `node` 中生成的元素，如第一个按钮为 Fill、之后为 Ghost。 */
-  createElement(item: I, node: StageNode<E, P>): E
-  /** Optional specific reason, checked before the generic result check. / 可选的具体原因，先于通用结果检查。 */
-  elementBlock?(type: T, item: I, node: StageNode<E, P>): string | null
-  innerGap(type: T, node: StageNode<E, P>): Gap<V>
-  /** A row drawn above the elements, such as a consent checkbox. / 画在元素上方的一行，如勾选协议。 */
-  lead?(type: T, node: StageNode<E, P>): { label: string; gap: Gap<V> } | null
-  /** Gap between two visible siblings inside `parent`. / `parent` 中两个可见同级之间的间距。 */
+  defaultProps(kind: 'section' | 'divider' | U): P
+  /** Units in toolbar order. / 单位，按工具栏顺序。 */
+  units: Record<U, UnitSpec<E, P, I>>
+  /** The element an item creates in `unit`, such as Fill for the card's first button and Ghost after it. / 添加项在 `unit` 中生成的元素，如整张卡第一个按钮为 Fill、之后为 Ghost。 */
+  createElement(item: I, unit: StageNode<E, P>, root: StageNode<E, P>): E
+  innerGap(unit: StageNode<E, P>): Gap<V>
+  /** A row drawn above a unit's elements, such as a consent checkbox. / 画在单位元素上方的一行，如勾选协议。 */
+  lead?(unit: StageNode<E, P>): { label: string; gap: Gap<V> } | null
+  /** Gap between two visible siblings inside `parent`, such as block-gap between two units. / `parent` 中两个可见同级之间的间距，如两个单位之间的 block-gap。 */
   siblingGap(above: StageNode<E, P>, below: StageNode<E, P>, parent: StageNode<E, P>): V
-  /** Direction a Section of Sections stacks in; column when omitted. / 包含子 Section 的 Section 的排列方向；省略时为纵向。 */
-  axis?(node: StageNode<E, P>): 'column' | 'row'
+  /** Whether a Divider may sit next to `neighbor`; by default only Sections may. / Divider 能否与 `neighbor` 相邻；默认只能与 Section 相邻。 */
+  dividerNeighbor?(neighbor: StageNode<E, P>): boolean
+  /** Direction a Section stacks in; column when omitted. / Section 的排列方向；省略时为纵向。 */
+  axis?(section: StageNode<E, P>): 'column' | 'row'
   elementLabel(element: E): string
   /** Canonical order and default values of the spacing variables. / 间距变量的规范顺序与默认值。 */
   variables: Record<V, number>
 }
 // A grammar with its type parameters erased, for the generic helpers. / 擦除类型参数的语法，供通用函数使用。
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyGrammar = Grammar<any, any, any, any, any>
+export type AnyGrammar = Grammar<any, any, any, any, any>
 type NodeOf<G> = G extends Grammar<infer E, infer P, string, string, string> ? StageNode<E, P> : never
 
-export function typeOf<G extends AnyGrammar>(grammar: G, node: NodeOf<G>): Verdict<string> | StructuralType {
-  if (node.kind === 'divider') return 'divider'
-  if (node.children.length) return 'group'
-  if (!node.elements.length) return 'empty'
-  return grammar.typeOfElements(node.elements, node.props)
-}
-const isComposite = (grammar: AnyGrammar, type: string) => type in grammar.composites
+export const isUnit = (grammar: AnyGrammar, node: StageNode) => node.kind in grammar.units
+export const isWhole = (grammar: AnyGrammar, node: StageNode) => isUnit(grammar, node) && Boolean(grammar.units[node.kind].whole)
+/** The first unit that takes `item`, for a reason such as "Select a Form first". / 第一个接受 `item` 的单位，用于「先选中一个 Form」这类原因。 */
+export const unitFor = (grammar: AnyGrammar, item: string) => Object.keys(grammar.units).find(kind => grammar.units[kind].accepts.includes(item))
+const dividerNeighbor = (grammar: AnyGrammar, node: StageNode) => grammar.dividerNeighbor ? grammar.dividerNeighbor(node) : isSection(node)
 
-/** Generic block reasons; a grammar may add its own through `elementBlock`. / 通用阻止原因；语法可通过 `elementBlock` 补充自己的原因。 */
-export type AddBlock = 'divider' | 'hasElements' | 'hasChildren' | 'compositeFull' | 'formsComposite' | 'invalid'
-
-/** Why `item` cannot go into `node`, or null. `section` nests a child Section. / `item` 不能放入 `node` 的原因；可以时为 null。`section` 表示嵌套子 Section。 */
-export function addBlock<G extends AnyGrammar>(grammar: G, node: NodeOf<G>, item: string): AddBlock | string | null {
-  const type = typeOf(grammar, node)
-  if (type === 'divider') return 'divider'
-  if (item === 'section') return type === 'empty' || type === 'group' ? null : 'hasElements'
-  if (type === 'group') return 'hasChildren'
-  if (isComposite(grammar, type)) return 'compositeFull'
-  if (type !== 'empty' && type !== 'invalid') { const reason = grammar.elementBlock?.(type, item, node); if (reason) return reason }
-  const next = grammar.typeOfElements([...node.elements, grammar.createElement(item, node)], node.props)
-  if (next === 'invalid') return 'invalid'
-  return isComposite(grammar, next) ? 'formsComposite' : null
-}
-
-/** Every node that breaks the grammar: elements next to children, or an element mix that is no type. / 所有违反语法的节点：元素与子项混放，或元素组合不构成任何类型。 */
-export function validate<G extends AnyGrammar>(grammar: G, root: NodeOf<G>): { id: string; reason: 'mixed' | 'invalid' | 'dividerContent' }[] {
-  const issues: { id: string; reason: 'mixed' | 'invalid' | 'dividerContent' }[] = []
-  const walk = (node: NodeOf<G>) => {
-    if (node.kind === 'divider' && (node.children.length || node.elements.length)) issues.push({ id: node.id, reason: 'dividerContent' })
-    else if (node.children.length && node.elements.length) issues.push({ id: node.id, reason: 'mixed' })
-    else if (typeOf(grammar, node) === 'invalid') issues.push({ id: node.id, reason: 'invalid' })
-    node.children.forEach(child => walk(child as NodeOf<G>))
+/*
+ * Every way a tree can break the grammar. One function serves the editor's controls, imported trees and the cache,
+ * so the same rule never exists twice.
+ * 树违反语法的所有方式。同一个函数服务编辑器控件、导入的树与缓存，因此同一条规则不会出现两份。
+ */
+export type Issue = 'root' | 'kind' | 'sectionElements' | 'leafChildren' | 'elements' | 'whole' | 'unitInvalid' | 'dividerPlace'
+export function validate<G extends AnyGrammar>(grammar: G, root: NodeOf<G>): { id: string; reason: Issue }[] {
+  const issues: { id: string; reason: Issue }[] = []
+  const add = (node: StageNode, reason: Issue) => issues.push({ id: node.id, reason })
+  if (!isSection(root)) add(root, 'root')
+  const walk = (node: StageNode) => {
+    if (isSection(node)) {
+      if (node.elements.length) add(node, 'sectionElements')
+      node.children.forEach((child, index) => {
+        if (isDivider(child) && [node.children[index - 1], node.children[index + 1]].some(next => next && !dividerNeighbor(grammar, next))) add(child, 'dividerPlace')
+        walk(child)
+      })
+      return
+    }
+    if (node.children.length) add(node, 'leafChildren')
+    if (isDivider(node)) { if (node.elements.length) add(node, 'elements'); return }
+    const spec = grammar.units[node.kind]
+    if (!spec) return add(node, 'kind')
+    // A whole unit keeps its fixed content: nothing added, removed or reordered. / 整体单位保持固定内容：不增、不删、不换序。
+    if (spec.whole) { if (JSON.stringify(node.elements) !== JSON.stringify(spec.initial(root))) add(node, 'whole'); return }
+    if (node.elements.some(element => !spec.allows(element))) add(node, 'elements')
+    if (spec.valid && !spec.valid(node.elements)) add(node, 'unitInvalid')
   }
   walk(root)
   return issues
 }
 
-const compositeIds = (grammar: AnyGrammar, root: StageNode) => {
-  const ids = new Set<string>()
-  const walk = (node: StageNode) => { if (isComposite(grammar, typeOf(grammar, node as never))) ids.add(node.id); node.children.forEach(walk) }
-  walk(root)
-  return ids
+/** The first issue an edited tree would have, or null; every edit passes this one gate. / 编辑后的树的第一个问题，没有时为 null；所有编辑都经过这道检查。 */
+export const editBlock = <G extends AnyGrammar>(grammar: G, next: NodeOf<G>): Issue | null => validate(grammar, next)[0]?.reason ?? null
+
+/** `needs-<unit>` asks for a unit to be selected first, such as `needs-form`. / `needs-<unit>` 表示需要先选中某种单位，如 `needs-form`。 */
+export type AddBlock = `needs-${string}` | 'rootSibling' | 'notSection' | Issue
+export type AddItem = 'section' | 'divider' | string
+export type AddPlace = 'after' | 'inside'
+
+/*
+ * The toolbar has two groups, and both follow the focus:
+ * - sibling adds (`after`) put a block right after the focused node; the root has no siblings;
+ * - child adds (`inside`) put a block into a focused Section, or an element into a focused unit that takes it.
+ * A focused element has no children: its siblings are the items its unit takes, inserted right after it.
+ * Whole units, Dividers and elements take no child adds.
+ * 工具栏分两组，都跟随焦点：
+ * - 同级添加（`after`）把积木放在焦点节点之后；根没有同级；
+ * - 子级添加（`inside`）把积木放进焦点 Section，或把元素放进接受它的焦点单位。
+ * 焦点为元素时没有子级：它的同级是所属单位接受的元素项，插在它之后。整体单位、Divider 与元素没有子级添加。
+ */
+export function toolbarItems(grammar: AnyGrammar, root: StageNode, focusKey: string): { sibling: string[]; child: string[] } {
+  const element = parseElementKey(focusKey)
+  const focus = findNode(root, element ? element.id : focusKey) ?? root
+  const accepts = isUnit(grammar, focus) ? [...grammar.units[focus.kind].accepts] : []
+  if (element) return { sibling: accepts, child: [] }
+  const blocks = Object.keys(grammar.units)
+  return { sibling: ['section', 'divider', ...blocks], child: isSection(focus) ? ['section', ...blocks] : accepts }
 }
 
 /*
- * Guard for every edit other than adding a composite from its own item: the result must validate, and no node may
- * become a composite that was not one before. This closes the paths that would form a composite implicitly: grouping
- * part of a Section, reordering, or toggling an element property.
- * 除从专用入口添加复合件外，所有编辑都经过这道检查：结果必须通过校验，且不能有原本不是复合件的节点变成复合件。
- * 这样堵住了隐式拼出复合件的路径：对 Section 部分元素打组、调整顺序或切换元素属性。
+ * The result of an add at `place`, or why it cannot happen. `key` is what to select next: the new node, the new
+ * sibling element, or the unit an element was added into. The result passes the same gate as every other edit, so a
+ * Divider next to a unit is refused with `dividerPlace`.
+ * 在 `place` 处添加的结果，或不能添加的原因。`key` 是之后要选中的项：新节点、新的同级元素，或被添加元素的单位。
+ * 结果与其他编辑一样经过同一道检查，因此 Divider 挨着单位时以 `dividerPlace` 拒绝。
  */
-export function editBlock<G extends AnyGrammar>(grammar: G, before: NodeOf<G>, after: NodeOf<G>, options: { allowNewComposites?: boolean } = {}): 'invalid' | 'formsComposite' | null {
-  if (validate(grammar, after).length) return 'invalid'
-  // Adding a composite from its own item, or applying a preset, may introduce composites; validation still applies.
-  // 从专用入口添加复合件或套用预设时可以引入复合件，但校验照常执行。
-  if (options.allowNewComposites) return null
-  const existing = compositeIds(grammar, before)
-  for (const id of compositeIds(grammar, after)) if (!existing.has(id)) return 'formsComposite'
-  return null
+export function addAt<G extends AnyGrammar>(grammar: G, root: NodeOf<G>, focusKey: string, item: AddItem, place: AddPlace): { tree: NodeOf<G>; key: string } | { block: AddBlock } {
+  const element = parseElementKey(focusKey)
+  const focus = findNode(root, element ? element.id : focusKey) ?? root
+  const block = (tree: NodeOf<G>, key: string) => { const reason = editBlock(grammar, tree); return reason ? { block: reason } : { tree, key } }
+  if (item !== 'section' && item !== 'divider' && !(item in grammar.units)) {
+    // An element item: after a focused element, or inside a focused unit. / 元素项：放在焦点元素之后，或放进焦点单位。
+    if (!isUnit(grammar, focus) || !grammar.units[focus.kind].accepts.includes(item) || (place === 'after') !== Boolean(element)) return { block: `needs-${unitFor(grammar, item) ?? 'unit'}` }
+    const index = element ? element.index + 1 : focus.elements.length
+    const tree = updateNode(root, focus.id, unit => ({ ...unit, elements: [...unit.elements.slice(0, index), grammar.createElement(item, unit, root), ...unit.elements.slice(index)] }))
+    return block(tree, element ? elementKey(focus.id, index) : focus.id)
+  }
+  const node = createNode(grammar.defaultProps(item), { kind: item, elements: item in grammar.units ? grammar.units[item].initial(root) : [] }) as NodeOf<G>
+  if (place === 'after') return focus.id === root.id ? { block: 'rootSibling' } : block(insertAfter(root, focus.id, node), node.id)
+  return isSection(focus) && !element ? block(insertInside(root, focus.id, node), node.id) : { block: 'notSection' }
 }
-
 export const gapPx = <V extends string>(gap: Gap<V>, values: Record<V, number>) => 'variable' in gap ? values[gap.variable] : gap.value
 const gapName = <V extends string>(gap: Gap<V>, use: (name: V) => V) => 'variable' in gap ? use(gap.variable) : String(gap.value)
 
-const hasContent = (node: StageNode): boolean => node.kind === 'divider' ? false : node.children.length ? node.children.some(hasContent) : node.elements.length > 0
-/** Outside the editor, empty Sections disappear and a Divider shows only between visible Sections. / 编辑器外，空 Section 不显示；Divider 只在可见 Section 之间显示。 */
-export function visibleChildren<N extends StageNode>(node: N): N[] {
-  const children = (node.children as N[]).filter(child => child.kind === 'divider' || hasContent(child))
-  return children.filter((child, index) => child.kind !== 'divider' || (children[index - 1]?.kind === 'section' && children.slice(index + 1).some(c => c.kind === 'section')))
+export const hasContent = (grammar: AnyGrammar, node: StageNode): boolean =>
+  isDivider(node) ? false : isSection(node) ? node.children.some(child => hasContent(grammar, child)) : node.elements.length > 0
+/** Outside the editor, empty Sections and units disappear, and a Divider shows only where the grammar allows it with both neighbors present. / 编辑器外，空 Section 与空单位不显示；Divider 只在两侧都有内容且语法允许时显示。 */
+export function visibleChildren<N extends StageNode>(grammar: AnyGrammar, section: N): N[] {
+  const children = (section.children as N[]).filter(child => isDivider(child) || hasContent(grammar, child))
+  return children.filter((child, index) => !isDivider(child) || [children[index - 1], children[index + 1]].every(next => next && !isDivider(next) && dividerNeighbor(grammar, next)))
 }
 
 /*
  * The handoff structure: one indented outline with every gap written in place as a variable name, so the reader
- * gets layout and spacing together. Empty Sections are left out. Notation: `(gap …)` is the gap inside a Section,
- * `↕ name` / `↔ name` the gap between stacked / side-by-side Sections.
- * 交接结构：一份缩进大纲，每个间距在原位写成变量名，读者一次拿到排版与间距。空 Section 不输出。
- * 记法：`(gap …)` 是 Section 内部间距，`↕ name` / `↔ name` 是纵向 / 横向排列的 Section 之间的间距。
+ * gets layout and spacing together. Empty Sections and units are left out. Notation: `(gap …)` is the gap inside a
+ * unit, `↕ name` / `↔ name` the gap between neighbors in a stacked / side-by-side Section.
+ * 交接结构：一份缩进大纲，每个间距在原位写成变量名，读者一次拿到排版与间距。空 Section 与空单位不输出。
+ * 记法：`(gap …)` 是单位内部间距，`↕ name` / `↔ name` 是纵向 / 横向排列的 Section 中相邻项之间的间距。
  */
 export function structureText<G extends AnyGrammar>(grammar: G, root: NodeOf<G>): { text: string; used: Set<string> } {
   const lines: string[] = []
@@ -129,26 +162,25 @@ export function structureText<G extends AnyGrammar>(grammar: G, root: NodeOf<G>)
   const use = (name: string) => { used.add(name); return name }
   const walk = (node: NodeOf<G>, depth: number) => {
     const indent = '  '.repeat(depth)
-    if (node.kind === 'divider') return void lines.push(`${indent}divider`)
-    if (node.children.length || !node.elements.length) {
+    if (isDivider(node)) return void lines.push(`${indent}divider`)
+    if (isSection(node)) {
       const row = grammar.axis?.(node) === 'row'
       lines.push(`${indent}${depth ? 'section' : grammar.rootName}${row ? ' row' : ''}`)
-      const children = visibleChildren(node)
+      const children = visibleChildren(grammar, node)
       children.forEach((child, index) => {
         if (index > 0) lines.push(`${indent}  ${row ? '↔' : '↕'} ${use(grammar.siblingGap(children[index - 1], child, node))}`)
         walk(child, depth + 1)
       })
       return
     }
-    const type = typeOf(grammar, node)
-    const lead = grammar.lead?.(type, node)
+    const lead = grammar.lead?.(node)
     const notes = [
-      ...(node.elements.length > 1 ? [`gap ${gapName(grammar.innerGap(type, node), use)}`] : []),
+      ...(node.elements.length > 1 ? [`gap ${gapName(grammar.innerGap(node), use)}`] : []),
       ...(lead ? [`${lead.label} ${gapName(lead.gap, use)} above`] : []),
     ]
-    lines.push(`${indent}${type}${notes.length ? ` (${notes.join(', ')})` : ''}: ${node.elements.map(element => grammar.elementLabel(element)).join(', ')}`)
+    lines.push(`${indent}${node.kind}${notes.length ? ` (${notes.join(', ')})` : ''}: ${node.elements.map(element => grammar.elementLabel(element)).join(', ')}`)
   }
-  if (hasContent(root)) walk(root, 0)
+  if (hasContent(grammar, root)) walk(root, 0)
   return { text: lines.join('\n'), used }
 }
 

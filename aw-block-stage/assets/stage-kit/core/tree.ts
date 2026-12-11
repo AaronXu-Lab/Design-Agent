@@ -1,24 +1,30 @@
 /*
- * Block tree: Sections hold either child Sections and Dividers, or elements, never both. Keeping the two
- * apart makes every rule local to one node: a Section's type is inferred from what it holds and decides its
- * inner gap, while the gap between siblings depends only on the two siblings.
- * 积木树：Section 要么容纳子 Section 与 Divider，要么容纳元素，二者不混放。这样每条规则只看一个节点：
- * Section 的类型由内容推断并决定内部间距，同级之间的间距只取决于相邻两项。
+ * Block tree. A Section is a container: it holds, in any order, child Sections, Dividers and units. A unit (such as
+ * Form or Buttons) holds elements; a whole unit (such as a quick input) keeps fixed content and takes nothing inside.
+ * Kinds are stored, not inferred, so a node is what it was added as, and every rule reads one node or two neighbors.
+ * 积木树。Section 是容器，可按任意顺序容纳子 Section、Divider 与单位。单位（如 Form、Buttons）容纳元素；整体单位（如快速输入）
+ * 内容固定，不能再放入任何东西。种类直接保存而非推断，节点添加时是什么就是什么，每条规则只看一个节点或相邻两项。
  *
  * Pure functions only: no React, no DOM, so the rules run in node tests and in import validation alike.
  * 只有纯函数：不依赖 React 与 DOM，规则在 node 测试和导入校验中同样可用。
  */
 
-export type NodeKind = 'section' | 'divider'
+/** `section`, `divider`, or a unit kind the grammar declares. / `section`、`divider`，或语法声明的单位种类。 */
+export type NodeKind = string
 
-/** `E` is the element token (for example `field-bare` or `button-fill`); `P` holds per-Section settings. / `E` 是元素标记（如 `field-bare`、`button-fill`）；`P` 是 Section 级设置。 */
+/** `E` is the element token (for example `field-bare` or `button-fill`); `P` holds per-node settings. / `E` 是元素标记（如 `field-bare`、`button-fill`）；`P` 是节点级设置。 */
 export interface StageNode<E extends string = string, P = Record<string, unknown>> {
   id: string
   kind: NodeKind
   props: P
+  /** Sections only. / 仅 Section。 */
   children: StageNode<E, P>[]
+  /** Units only. / 仅单位。 */
   elements: E[]
 }
+
+export const isSection = (node: StageNode) => node.kind === 'section'
+export const isDivider = (node: StageNode) => node.kind === 'divider'
 
 // Ids must stay unique across the host page and the editor window, which build trees independently.
 // 原页面与编辑器窗口各自建树，id 需在两者之间保持唯一。
@@ -28,8 +34,8 @@ export function createNode<E extends string, P>(props: P, patch: Partial<StageNo
   return { id: newId(), kind: 'section', props, children: [], elements: [], ...patch }
 }
 
-/** An element is addressed as `sectionId#index`; its key follows its position. / 元素以 `sectionId#index` 寻址，key 随位置变化。 */
-export const elementKey = (sectionId: string, index: number) => `${sectionId}#${index}`
+/** An element is addressed as `unitId#index`; its key follows its position. / 元素以 `unitId#index` 寻址，key 随位置变化。 */
+export const elementKey = (unitId: string, index: number) => `${unitId}#${index}`
 export const parseElementKey = (key: string) => {
   const [id, index] = key.split('#')
   return index === undefined ? null : { id, index: Number(index) }
@@ -67,9 +73,9 @@ export function updateNode<N extends StageNode>(root: N, id: string, update: (no
 export function insertAfter<N extends StageNode>(root: N, targetId: string, node: N): N {
   const parent = findParent(root, targetId)
   if (!parent) return { ...root, children: [...root.children, node] }
-  return updateNode(root, parent.id, group => {
-    const index = group.children.findIndex(child => child.id === targetId)
-    return { ...group, children: [...group.children.slice(0, index + 1), node, ...group.children.slice(index + 1)] }
+  return updateNode(root, parent.id, section => {
+    const index = section.children.findIndex(child => child.id === targetId)
+    return { ...section, children: [...section.children.slice(0, index + 1), node, ...section.children.slice(index + 1)] }
   })
 }
 export function insertInside<N extends StageNode>(root: N, targetId: string, node: N): N {
@@ -77,20 +83,22 @@ export function insertInside<N extends StageNode>(root: N, targetId: string, nod
 }
 
 /*
- * Drag reorders among siblings only: a Section within its parent, an element within its Section.
- * Returns the new tree and the moved item's key (element keys follow their index).
- * 拖动只在同级之间排序：Section 在父级内，元素在所属 Section 内。返回新树与移动后该项的 key（元素 key 随序号变化）。
+ * Drag reorders among siblings only: a node within its Section, an element within its unit. Returns the new tree
+ * and the moved item's key (element keys follow their index). Callers still validate the result, since a move can
+ * put a Divider next to a unit or break a unit's element order.
+ * 拖动只在同级之间排序：节点在所属 Section 内，元素在所属单位内。返回新树与移动后该项的 key（元素 key 随序号变化）。
+ * 调用方仍需校验结果，因为移动可能让 Divider 挨着单位，或破坏单位内元素的顺序规则。
  */
 export function moveNode<N extends StageNode>(root: N, key: string, anchor: string, place: 'before' | 'after'): [N, string] {
   const from = parseElementKey(key), to = parseElementKey(anchor)
   if (from && to) {
     if (from.id !== to.id || from.index === to.index) return [root, key]
     const target = to.index - (to.index > from.index ? 1 : 0) + (place === 'after' ? 1 : 0)
-    return [updateNode(root, from.id, section => {
-      const elements = [...section.elements]
+    return [updateNode(root, from.id, unit => {
+      const elements = [...unit.elements]
       const [item] = elements.splice(from.index, 1)
       elements.splice(target, 0, item)
-      return { ...section, elements }
+      return { ...unit, elements }
     }), elementKey(from.id, target)]
   }
   const parent = findParent(root, key)
@@ -104,48 +112,20 @@ export function moveNode<N extends StageNode>(root: N, key: string, anchor: stri
 }
 
 /*
- * Grouping. Sibling nodes are wrapped in a new Section at the first one's position. Contiguous elements of one
- * Section split it into child Sections: the elements before, the selected ones, and the ones after.
- * 打组。同级节点包进新 Section，放在第一个节点的位置。同一 Section 的连续元素会把它拆成子 Section：之前、所选、之后。
+ * Grouping wraps the selected sibling nodes in a new Section at the first one's position. Elements stay in their
+ * unit: a unit is the smallest thing that can be grouped.
+ * 打组把选中的同级节点包进一个新 Section，放在第一个节点的位置。元素留在所属单位中：单位是能打组的最小单元。
  */
-export type GroupBlock = 'empty' | 'mixed' | 'root' | 'parents' | 'gap' | 'whole' | null
+export type GroupBlock = 'empty' | 'elements' | 'root' | 'parents' | null
 export function groupBlock(root: StageNode, keys: readonly string[]): GroupBlock {
   if (!keys.length) return 'empty'
-  const elements = keys.map(parseElementKey)
-  if (elements.every(Boolean)) {
-    const ids = new Set(elements.map(item => item!.id))
-    if (ids.size > 1) return 'parents'
-    const section = findNode(root, elements[0]!.id)
-    const indexes = elements.map(item => item!.index).sort((a, b) => a - b)
-    if (!section || indexes.some((value, i) => i > 0 && value !== indexes[i - 1] + 1)) return 'gap'
-    return indexes.length === section.elements.length ? 'whole' : null
-  }
-  if (elements.some(Boolean)) return 'mixed'
+  if (keys.some(key => parseElementKey(key))) return 'elements'
   if (keys.includes(root.id)) return 'root'
   return new Set(keys.map(key => findParent(root, key)?.id)).size > 1 ? 'parents' : null
 }
-
-/**
- * `split` decides the props of each piece when a Section's elements are split; by default every piece keeps the
- * original props. / 拆分元素时由 `split` 决定每一部分的设置；默认每一部分沿用原设置。
- */
-export function groupSelection<N extends StageNode>(root: N, keys: readonly string[], group: N,
-  split: (props: N['props'], index: number) => N['props'] = props => props): N {
-  const elements = keys.map(parseElementKey)
-  if (elements.every(Boolean)) {
-    const indexes = elements.map(item => item!.index).sort((a, b) => a - b)
-    return updateNode(root, elements[0]!.id, section => {
-      const first = indexes[0], last = indexes[indexes.length - 1]
-      const before = section.elements.slice(0, first), after = section.elements.slice(last + 1)
-      const pieces = [
-        ...(before.length ? [{ ...group, id: newId(), elements: before }] : []),
-        { ...group, elements: section.elements.slice(first, last + 1) },
-        ...(after.length ? [{ ...group, id: newId(), elements: after }] : []),
-      ].map((piece, index) => ({ ...piece, props: split(section.props, index) })) as N[]
-      return { ...section, elements: [], children: pieces }
-    })
-  }
-  const parent = findParent(root, keys[0])!
+export function groupSelection<N extends StageNode>(root: N, keys: readonly string[], group: N): N {
+  const parent = findParent(root, keys[0])
+  if (!parent) return root
   return updateNode(root, parent.id, current => {
     const picked = current.children.filter(child => keys.includes(child.id))
     const at = current.children.findIndex(child => keys.includes(child.id))
@@ -155,12 +135,13 @@ export function groupSelection<N extends StageNode>(root: N, keys: readonly stri
   })
 }
 
-/** Ungrouping lifts a Section's children into its place; only a non-root Section holding Sections qualifies. / 解组把子项提升到原位；只适用于包含子 Section 的非根 Section。 */
-export type UngroupBlock = 'single' | 'root' | 'noChildren' | null
+/** Ungrouping lifts a non-root Section's children into its place. / 解组把非根 Section 的子项提升到它的位置。 */
+export type UngroupBlock = 'single' | 'root' | 'notSection' | null
 export function ungroupBlock(root: StageNode, keys: readonly string[]): UngroupBlock {
   if (keys.length !== 1 || parseElementKey(keys[0])) return 'single'
   if (keys[0] === root.id) return 'root'
-  return findNode(root, keys[0])?.children.length ? null : 'noChildren'
+  const node = findNode(root, keys[0])
+  return node && isSection(node) ? null : 'notSection'
 }
 export function ungroupNode<N extends StageNode>(root: N, id: string): N {
   const parent = findParent(root, id), target = findNode(root, id)
@@ -172,7 +153,7 @@ export function ungroupNode<N extends StageNode>(root: N, id: string): N {
 export function removeSelection<N extends StageNode>(root: N, keys: readonly string[]): N {
   let next = root
   const elements = keys.map(parseElementKey).filter(Boolean).sort((a, b) => b!.index - a!.index)
-  for (const item of elements) next = updateNode(next, item!.id, section => ({ ...section, elements: section.elements.filter((_, i) => i !== item!.index) }))
+  for (const item of elements) next = updateNode(next, item!.id, unit => ({ ...unit, elements: unit.elements.filter((_, i) => i !== item!.index) }))
   for (const key of keys) if (!parseElementKey(key) && key !== root.id) next = updateNode(next, key, () => null)
   return next
 }

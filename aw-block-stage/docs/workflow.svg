@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1060" role="img" aria-labelledby="title desc">
 <title id="title">积木舞台工作流</title>
-<desc id="desc">先读取规范与实现，判断区域是否适合积木舞台，不适合则说明原因并停止。适合时起草语法（元素、类型、复合件、间距变量、预设）并向用户确认，规则不明确时询问而不自行发明。随后复制 stage-kit 改写语法、共享 store 与真实组件渲染器，搭建页面舞台、编辑器窗口与交接内容，再做规则测试与浏览器验证，未通过则回到实现修复，通过后交付舞台与验证记录。</desc>
+<desc id="desc">先读取规范与实现，判断区域是否适合积木舞台，不适合则说明原因并停止。适合时起草语法（Section、单位、元素、间距变量、预设）并向用户确认，规则不明确时询问而不自行发明。随后复制 stage-kit 改写语法、共享 store 与真实组件渲染器，搭建页面舞台、编辑器窗口与交接内容，再做规则测试与浏览器验证，未通过则回到实现修复，通过后交付舞台与验证记录。</desc>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#243746;text-anchor:middle}.title{font-size:30px;font-weight:700}.node{font-size:18px;font-weight:600}.detail{font-size:14px}.line{fill:none;stroke:#52606d;stroke-width:2.5;marker-end:url(#arrow)}</style>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#52606d"/></marker></defs>
 <path fill="#f7f9fb" d="M0 0H1200V1060H0Z"/>
@@ -20,7 +20,7 @@
 <text class="detail" x="620" y="300">是</text>
 <rect x="400" y="310" width="400" height="76" rx="14" fill="#edf6ff" stroke="#287bbb" stroke-width="2"/>
 <text class="node" x="600.0" y="340">起草语法并向用户确认</text>
-<text class="detail" x="600.0" y="365">元素、类型、复合件、间距变量、预设</text>
+<text class="detail" x="600.0" y="365">Section、单位、元素、间距变量、预设</text>
 <path class="line" d="M600 386V410"/>
 <path d="M600 410L750 455L600 500L450 455Z" fill="#fff7e6" stroke="#c98312" stroke-width="2"/>
 <text class="node" x="600" y="461">规则已明确？</text>
