@@ -2,7 +2,7 @@
 name: aw-canvas-design
 description: "Use an interactive canvas of real components to review business flows or tile pages, Dialogs, and Sheets for aligned design comparison, with isolated previews and explicit coverage. Not for plain flowcharts or styling a single dialog."
 metadata:
-  version: "1.24.0"
+  version: "1.25.0"
   author: "aaron_xu"
   creation_context: "源于在 ADM 画布中并列操作真实弹窗、分支与结果并通过评论迭代的实践，将可复用画布基础设施与多弹层业务设计分离，支持流程审查与设计平铺比较，以及不同业务和技术栈。"
 ---
@@ -31,6 +31,7 @@ metadata:
 | 生成新画布，或调整卡片、目录、视口与图例 | [canvas-kit](assets/canvas-kit/) 与 [画布呈现规范](references/canvas-presentation.md) |
 | 评论修改或明确要求业务迁移 | [评论与迁移](references/iteration-and-migration.md)：逐项闭环与授权边界 |
 | 实现或修复节点标题栏预览入口 | [逐卡入口契约](references/workflow.md#节点容器打开预览入口)与 [kit 按钮](assets/canvas-kit/README.md#节点容器打开预览) |
+| 实现或修复独立夹具布局与画布定位 | [夹具页契约](references/workflow.md#隔离夹具页的布局与画布定位) |
 | 用户明确要求“状态”Section（默认不启用） | [可选状态目录](references/workflow.md#可选状态目录默认不启用) |
 | 验收当前改动 | [验收矩阵](references/verification.md)：按影响范围验证并清理临时资源 |
 
