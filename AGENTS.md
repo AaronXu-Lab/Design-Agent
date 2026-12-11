@@ -1,4 +1,4 @@
-# AaronSkill 仓库规范
+# Design-Agent 仓库规范
 
 ## 更新 Skill
 
@@ -28,7 +28,7 @@
 
 新增或迁入一级目录的 Skill 时，必须读取其 `SKILL.md`，根据主要职责自动归入 README 的一个且仅一个分类。不要仅根据名称、依赖工具或次要能力判断；以触发场景、核心工作流和主要交付物为准。
 
-按以下顺序判断，命中后停止：
+主设计流程之外可独立调用的设计工具归入「散兵」。其余 Skill 按以下顺序判断，命中后停止：
 
 1. **元 Skill**：主要交付物是另一个 Skill，或负责创建、升级、校验、打包和治理 Skill 本身。
 2. **资源获取**：主要职责是从网站、应用商店、数据库、邮件或其他外部来源检索、验证、筛选和整理资源。即使后续包含轻量加工，只要获取与来源验证是核心，仍归入此类。
@@ -52,6 +52,7 @@
 
 ## 当前分类基线
 
-- 设计 · Agent：`aw-design-orchestrator`、`aw-design-shaping`、`aw-canvas-design`、`aw-block-stage`、`aw-component-advisor`、`aw-ux-info-redundancy-audit`、`aw-flow-completeness-audit`、`aw-task-walkthrough`、`aw-wording-reviewer`
+- 设计 · Agent：`aw-design-orchestrator`、`aw-design-shaping`、`aw-component-advisor`、`aw-ux-info-redundancy-audit`、`aw-flow-completeness-audit`、`aw-task-walkthrough`、`aw-wording-reviewer`
+- 散兵：`aw-design-system-gallery`、`aw-design-fake`、`aw-find-and-port-ui-component`、`aw-canvas-design`、`aw-block-stage`。用于主流程之外可独立调用的设计工具。
 - 不再维护：无。
-- 设计支撑与元 Skill 依赖保留在 `AaronXu-Lab/AaronSkill`，按需单独安装。
+- 其他设计支撑与元 Skill 依赖保留在 `AaronXu-Lab/AaronSkill`，按需单独安装。
