@@ -27,7 +27,7 @@
 <path class="edge" d="M600 511V545"/>
 <rect x="340" y="545" width="520" height="76" rx="14" fill="#edf6ff" stroke="#287bbb" stroke-width="2"/>
 <text class="label" x="600.0" y="575">当前执行者生成可交互初版</text>
-<text class="note" x="600.0" y="600">AaronUI-Web 真实组件 + DESIGN.md</text>
+<text class="note" x="600.0" y="600">用 AaronUI-Web 真实组件实现，对照简报核对</text>
 <path class="edge" d="M600 621V655"/>
 <rect x="340" y="655" width="520" height="76" rx="14" fill="#edf6ff" stroke="#287bbb" stroke-width="2"/>
 <text class="label" x="600.0" y="685">信息简化 → 组件 audit</text>

@@ -21,7 +21,7 @@ aw-design-orchestrator 继续，任务走查报告在：……
 | --- | --- | --- |
 | 1 | `aw-design-shaping` | 通过提问、竞品研究和线框图，与你确定要做什么、给谁用、怎样组织任务 |
 | 2 | `aw-component-advisor guidance` | 核对组件用法，回校实施依据，交付组件指导与验证计划 |
-| 3 | 当前执行者生成初版 | 使用 AaronUI-Web 的真实组件和 DESIGN.md，把确认的方向做成可以操作的界面；这不是独立 Skill，也不依赖外部设计生成服务 |
+| 3 | 当前执行者生成初版 | 使用 AaronUI-Web 的真实组件做出可操作的界面，对照简报核对初版；这不是独立 Skill，也不依赖外部设计生成服务 |
 | 4 | `aw-ux-info-redundancy-audit` | 检查信息价值与重复，精简不必要表达 |
 | 5 | `aw-component-advisor audit` | 审查当前组件用法，交付结论及获准修正的验证记录 |
 | 6 | `aw-flow-completeness-audit` | 检查流程分支、中断、异常、交接和恢复是否有遗漏 |

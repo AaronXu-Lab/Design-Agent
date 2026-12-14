@@ -2,7 +2,7 @@
 name: aw-design-shaping
 description: "Shape ideas, PRDs, or competitor references into an agreed UI/UX direction through focused questions, research, and visual exploration. Use before initial interface generation or when rethinking task flow, structure, or visual direction; explicit tasks proceed directly to component guidance."
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
   author: "aaron_xu"
   creation_context: "为将不同成熟度的需求、想法与竞品参考，通过主动追问、研究和可视化讨论共同塑形成可交给初版界面生成的设计方向而创建。"
 ---

@@ -2,7 +2,7 @@
 name: aw-blocks
 description: "Build a block stage for form-like design areas, such as form and button regions or list and card content slots. Users assemble real components under a grammar that keeps them legal, tune named spacing variables, and copy a variable-based handoff for AI, to batch-produce layout variants. Not for single-component props or flow review."
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   author: "aaron_xu"
   creation_context: "源于在设计系统 Pattern 页中用积木编辑器拼装登录卡片操作区的实践：用真实组件预览、受语法约束的结构、命名间距变量与可复制给 AI 的交接内容来批量生成复杂表单设计，并将其抽象为可复用的方法与代码骨架。"
 ---
