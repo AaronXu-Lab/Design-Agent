@@ -3,9 +3,9 @@
 Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移植时须核验内部模块与样式转换。
 
 - Status: `fresh`
-- Last checked: `2026-12-11T09:28:17+00:00`
-- Last successful refresh: `2026-12-11T09:28:17+00:00`
-- Discovery leads: `199`
+- Last checked: `2026-12-14T10:22:37+00:00`
+- Last successful refresh: `2026-12-14T10:22:14+00:00`
+- Discovery leads: `204`
 - Source type hint: `{'foundation': 'custom', 'styling': 'stylex'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.
 
@@ -104,11 +104,13 @@ Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移�
 | Icon | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Icon) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Icon/Icon.tsx) |
 | IconButton | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/IconButton) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/IconButton/IconButton.tsx) |
 | InfoTip | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/InfoTip) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/InfoTip/InfoTip.tsx) |
+| InputClearButton | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/InputClearButton) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Field/InputClearButton.tsx) |
 | InputGroup | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/InputGroup) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/InputGroup/InputGroup.tsx) |
 | InputGroupText | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/InputGroupText) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/InputGroup/InputGroupText.tsx) |
 | InternationalizationProvider | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/InternationalizationProvider) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/i18n/InternationalizationProvider.tsx) |
 | Item | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Item) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Item/Item.tsx) |
 | Kbd | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Kbd) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Kbd/Kbd.tsx) |
+| LayerDepthProvider | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/LayerDepthProvider) | — |
 | LayerProvider | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/LayerProvider) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Layer/LayerProvider.tsx) |
 | Layout | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Layout) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Layout/Layout.tsx) |
 | LayoutContent | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/LayoutContent) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Layout/LayoutContent.tsx) |
@@ -121,6 +123,7 @@ Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移�
 | List | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/List) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/List/List.tsx) |
 | ListItem | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/ListItem) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/List/ListItem.tsx) |
 | Markdown | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Markdown) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Markdown/Markdown.tsx) |
+| MarkdownPluginNodeRenderer | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/MarkdownPluginNodeRenderer) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Markdown/plugin-renderer/MarkdownPluginNodeRenderer.tsx) |
 | MediaTheme | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/MediaTheme) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/theme/MediaTheme.tsx) |
 | MetadataList | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/MetadataList) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/MetadataList/MetadataList.tsx) |
 | MetadataListItem | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/MetadataListItem) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/MetadataList/MetadataListItem.tsx) |
@@ -138,6 +141,8 @@ Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移�
 | Pagination | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Pagination) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Pagination/Pagination.tsx) |
 | Popover | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Popover) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Popover/Popover.tsx) |
 | PowerSearch | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/PowerSearch) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/PowerSearch/PowerSearch.tsx) |
+| PowerSearchFilterEditor | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/PowerSearchFilterEditor) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/PowerSearch/PowerSearchFilterEditor.tsx) |
+| PowerSearchToken | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/PowerSearchToken) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/PowerSearch/PowerSearchToken.tsx) |
 | ProgressBar | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/ProgressBar) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/ProgressBar/ProgressBar.tsx) |
 | RadioIndicator | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/RadioIndicator) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Indicator/RadioIndicator.tsx) |
 | RadioList | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/RadioList) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/RadioList/RadioList.tsx) |
