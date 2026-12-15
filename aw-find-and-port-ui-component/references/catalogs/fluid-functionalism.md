@@ -3,8 +3,8 @@
 优先收录 Base UI 变体，并保留兼容的原生组件。
 
 - Status: `fresh`
-- Last checked: `2026-12-14T10:22:37+00:00`
-- Last successful refresh: `2026-12-09T03:29:09+00:00`
+- Last checked: `2026-12-15T09:13:55+00:00`
+- Last successful refresh: `2026-12-15T09:06:04+00:00`
 - Discovery leads: `37`
 - Source type hint: `{'foundation': 'mixed', 'styling': 'tailwind-css'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.
@@ -12,7 +12,6 @@
 | Component | Foundation hint | Styling hint | Description | Preview | Source |
 |---|---|---|---|---|---|
 | Accordion | radix-ui | tailwind-css | Collapsible accordion with animated height transitions, spring-animated chevron, and fluid hover in grouped mode. Built on Radix UI Accordion. | [Preview](https://www.fluidfunctionalism.com/docs/accordion) | [Source](https://www.fluidfunctionalism.com/r/accordion.json) |
-| Ask User Questions | base-ui | tailwind-css | Stepped question flow with numbered options, keyboard shortcuts (1–9), single or multi-select, inline 'other' text input, optional skip, fluid hover, and multi-question navigation. Auto-advances on selection in single-select. | [Preview](https://www.fluidfunctionalism.com/docs/ask-user-questions) | [Source](https://www.fluidfunctionalism.com/r/ask-user-questions.json) |
 | Badge | mixed | tailwind-css | Compact label with solid, dot, and ghost variants, Tailwind color palette, and three sizes. | [Preview](https://www.fluidfunctionalism.com/docs/badge) | [Source](https://www.fluidfunctionalism.com/r/badge.json) |
 | Banner | mixed | tailwind-css | Status message built from parts (Banner, BannerTitle, BannerDescription, BannerActions, BannerAction): 5 statuses (filled glyphs for info, success, warning and error; the icon set's outline info icon for default), low or high contrast, primary, secondary and ghost actions (the library Button) that trail a one-line banner (primary at the edge) and drop under a description (primary first), a dismiss that collapses its height, and a fixed variant that sticks full-bleed to the top of the page. | [Preview](https://www.fluidfunctionalism.com/docs/banner) | [Source](https://www.fluidfunctionalism.com/r/banner.json) |
 | Breadcrumb | mixed | tailwind-css | A trail of links to the current page with one fluid hover across every crumb. Steps can lead with an icon, open a Dropdown, or collapse behind an ellipsis. | [Preview](https://www.fluidfunctionalism.com/docs/breadcrumb) | [Source](https://www.fluidfunctionalism.com/r/breadcrumb.json) |
@@ -43,6 +42,7 @@
 | Slider | radix-ui | tailwind-css | Animated slider with spring-snapped thumb, step dots, range mode, and click-to-edit value display. Built on Radix UI Slider. | [Preview](https://www.fluidfunctionalism.com/docs/slider) | [Source](https://www.fluidfunctionalism.com/r/slider.json) |
 | Switch | radix-ui | tailwind-css | Animated toggle switch with spring-based thumb animation and fluid font-weight label transitions. Built on Radix UI Switch. | [Preview](https://www.fluidfunctionalism.com/docs/switch) | [Source](https://www.fluidfunctionalism.com/r/switch.json) |
 | Table | mixed | tailwind-css | Animated table with fluid hover row highlighting and fluid border transitions. Includes TableHeader, TableBody, TableRow, TableHead, and TableCell sub-components. | [Preview](https://www.fluidfunctionalism.com/docs/table) | [Source](https://www.fluidfunctionalism.com/r/table.json) |
+| Table of Contents | mixed | tailwind-css | A rail of bars in the page margin, one per heading and shorter for each level down, that opens into links when a mouse rests on it. The row under the pointer stays where its bar was while the others spread, the current section follows the scroll, and the labels sit on the page or on a card, on the left or the right. | [Preview](https://www.fluidfunctionalism.com/docs/table-of-contents) | [Source](https://www.fluidfunctionalism.com/r/table-of-contents.json) |
 | Tabs | radix-ui | tailwind-css | Horizontal tab navigation with fluid hover, animated pill selection indicator, and fluid font-weight transitions. Radix flavor. | [Preview](https://www.fluidfunctionalism.com/docs/tabs) | [Source](https://www.fluidfunctionalism.com/r/tabs.json) |
 | Textarea | mixed | tailwind-css | Multi-line text field with the Input's hairline that grows with its content. Pairs with Field. | [Preview](https://www.fluidfunctionalism.com/docs/textarea) | [Source](https://www.fluidfunctionalism.com/r/textarea.json) |
 | Thinking Indicator | mixed | tailwind-css | Animated loading indicator with morphing SVG path (circle to infinity loop) and shimmer text rotation. Cycles through customizable status words. | [Preview](https://www.fluidfunctionalism.com/docs/thinking-indicator) | [Source](https://www.fluidfunctionalism.com/r/thinking-indicator.json) |

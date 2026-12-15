@@ -3,9 +3,9 @@
 Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移植时须核验内部模块与样式转换。
 
 - Status: `fresh`
-- Last checked: `2026-12-14T10:22:37+00:00`
-- Last successful refresh: `2026-12-14T10:22:14+00:00`
-- Discovery leads: `204`
+- Last checked: `2026-12-15T09:13:55+00:00`
+- Last successful refresh: `2026-12-15T09:06:04+00:00`
+- Discovery leads: `205`
 - Source type hint: `{'foundation': 'custom', 'styling': 'stylex'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.
 
@@ -121,6 +121,7 @@ Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移�
 | Link | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Link) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Link/Link.tsx) |
 | LinkProvider | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/LinkProvider) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Link/LinkProvider.tsx) |
 | List | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/List) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/List/List.tsx) |
+| ListInput | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/ListInput) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/ListInput/ListInput.tsx) |
 | ListItem | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/ListItem) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/List/ListItem.tsx) |
 | Markdown | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Markdown) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Markdown/Markdown.tsx) |
 | MarkdownPluginNodeRenderer | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/MarkdownPluginNodeRenderer) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Markdown/plugin-renderer/MarkdownPluginNodeRenderer.tsx) |

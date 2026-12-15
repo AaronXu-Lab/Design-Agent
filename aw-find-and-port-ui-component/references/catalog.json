@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T10:22:37+00:00",
+  "generated_at": "2026-12-15T09:13:55+00:00",
   "sources": {
     "shadcn-base": {
       "id": "shadcn-base",
@@ -10,10 +10,10 @@
         "foundation": "base-ui",
         "styling": "tailwind-css"
       },
-      "status": "fresh",
-      "last_checked_at": "2026-12-14T10:22:37+00:00",
+      "status": "stale",
+      "last_checked_at": "2026-12-15T09:13:55+00:00",
       "last_success_at": "2026-09-28T08:33:48+00:00",
-      "error": null,
+      "error": "TimeoutExpired: Command '['npx', '-y', 'shadcn@latest', 'list', '@shadcn', '--json', '--limit', '100']' timed out after 60 seconds",
       "fetch": {
         "command:npx -y shadcn@latest list @shadcn --json --limit 100": {
           "sha256": "0f25787be0f1a500193634da8629c193b74c5a71906432c5fe3d87960238a298"
@@ -1374,13 +1374,13 @@
         "styling": "unverified"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-14T10:22:37+00:00",
-      "last_success_at": "2026-12-14T10:22:37+00:00",
+      "last_checked_at": "2026-12-15T09:13:55+00:00",
+      "last_success_at": "2026-12-15T09:13:55+00:00",
       "error": null,
       "fetch": {
         "https://coss.com/ui/llms.txt": {
           "etag": "\"fe45cebe6ceebed9a88d9beafc22adfe\"",
-          "last_modified": "Sat, 05 Dec 2026 08:03:52 GMT"
+          "last_modified": "Mon, 07 Dec 2026 19:49:04 GMT"
         }
       },
       "config_sha256": "dd76b6683468c97e7b62d53aa6d95370693ebd136c11071268f34ba2ae7459e5",
@@ -2606,17 +2606,17 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-14T10:22:37+00:00",
-      "last_success_at": "2026-12-14T05:42:13+00:00",
+      "last_checked_at": "2026-12-15T09:13:55+00:00",
+      "last_success_at": "2026-12-15T09:06:04+00:00",
       "error": null,
       "fetch": {
         "https://diceui.com/r/base-vega/registry.json": {
-          "etag": "\"6bbbe189c9af349ed4ea7f329c412d65\"",
-          "last_modified": "Mon, 14 Dec 2026 05:42:35 GMT"
+          "etag": "\"8c6adab00b83fc8062fe2b43c17aec53\"",
+          "last_modified": "Tue, 15 Dec 2026 09:07:44 GMT"
         },
         "https://diceui.com/sitemap.xml": {
-          "etag": "\"bc42bd42c4c62af04eed3dd9be0f01e9\"",
-          "last_modified": "Sun, 13 Dec 2026 15:16:14 GMT"
+          "etag": "\"e1f857d8b581cc6b5979a908729fe281\"",
+          "last_modified": "Tue, 15 Dec 2026 00:54:40 GMT"
         }
       },
       "config_sha256": "90af17f4cecdcd519c1bdb29cbb7b8aaa080bef27af1b514395ecc05e8e321fc",
@@ -3960,13 +3960,13 @@
         "styling": "unverified"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-14T10:22:37+00:00",
-      "last_success_at": "2026-12-08T02:43:23+00:00",
+      "last_checked_at": "2026-12-15T09:13:55+00:00",
+      "last_success_at": "2026-12-15T09:13:55+00:00",
       "error": null,
       "fetch": {
         "https://api.github.com/repos/keenthemes/reui/git/trees/main?recursive=1": {
-          "etag": "W/\"b1f439c360aa3fbe843cd3856db8f18d60ed33c9781b577cc621ae877dacc0cb\"",
-          "last_modified": "Tue, 08 Dec 2026 00:31:09 GMT"
+          "etag": "W/\"438e4b2e1403bf20badf6a438b22c1ad8747bb4fc7dffd8474483f73b01b5481\"",
+          "last_modified": "Tue, 15 Dec 2026 08:01:54 GMT"
         }
       },
       "config_sha256": "75ea0fc4a6799d31b8d90fd783bb4365b8a65ddbae8ccb2e0ab24ab197ed1f83",
@@ -5918,13 +5918,13 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-14T10:22:37+00:00",
-      "last_success_at": "2026-12-09T03:29:09+00:00",
+      "last_checked_at": "2026-12-15T09:13:55+00:00",
+      "last_success_at": "2026-12-15T09:06:04+00:00",
       "error": null,
       "fetch": {
         "https://www.fluidfunctionalism.com/r/registry.json": {
-          "etag": "\"44eede436c92d6254f4eb7501da55791\"",
-          "last_modified": "Wed, 09 Dec 2026 00:53:47 GMT"
+          "etag": "\"97f83140933f896e2094dba5ff087375\"",
+          "last_modified": "Mon, 14 Dec 2026 18:09:51 GMT"
         }
       },
       "config_sha256": "b6a894d6f983b559d11bae33a6d6a5323c815909d08d6243d441db3b3fefa030",
@@ -5964,44 +5964,6 @@
           "verification_status": "unverified",
           "requires_verification": true,
           "registry_slug": "accordion"
-        },
-        {
-          "source_id": "fluid-functionalism",
-          "library": "Fluid Functionalism",
-          "name": "Ask User Questions",
-          "slug": "ask-user-questions",
-          "description": "Stepped question flow with numbered options, keyboard shortcuts (1–9), single or multi-select, inline 'other' text input, optional skip, fluid hover, and multi-question navigation. Auto-advances on selection in single-select.",
-          "category": "Components",
-          "preview_url": "https://www.fluidfunctionalism.com/docs/ask-user-questions",
-          "source_url": "https://www.fluidfunctionalism.com/r/ask-user-questions.json",
-          "foundation_hint": "base-ui",
-          "styling_hint": "tailwind-css",
-          "foundation": "unverified",
-          "styling": "unverified",
-          "variant": "unverified",
-          "dependencies": [
-            "motion",
-            "@base-ui/react@^1.9.0",
-            "utils",
-            "https://www.fluidfunctionalism.com/r/springs.json",
-            "https://www.fluidfunctionalism.com/r/font-weight.json",
-            "https://www.fluidfunctionalism.com/r/shape-context.json",
-            "https://www.fluidfunctionalism.com/r/icon-context.json",
-            "https://www.fluidfunctionalism.com/r/use-fluid-hover.json",
-            "https://www.fluidfunctionalism.com/r/use-merge-split.json",
-            "https://www.fluidfunctionalism.com/r/button.json",
-            "https://www.fluidfunctionalism.com/r/size-context.json",
-            "https://www.fluidfunctionalism.com/r/tokens.json",
-            "https://www.fluidfunctionalism.com/r/type-scale.json",
-            "https://www.fluidfunctionalism.com/r/key-cap.json"
-          ],
-          "license": "unverified",
-          "source_license_hint": "unverified",
-          "foundation_evidence": "Official documentation states that components ship in Radix and Base UI flavors. The catalog prefers paired Base UI registry items and otherwise keeps only compatible native implementations; verify the exact registry item and dependency graph before recommending or porting.",
-          "port_eligible": false,
-          "verification_status": "unverified",
-          "requires_verification": true,
-          "registry_slug": "ask-user-questions"
         },
         {
           "source_id": "fluid-functionalism",
@@ -7096,6 +7058,42 @@
         {
           "source_id": "fluid-functionalism",
           "library": "Fluid Functionalism",
+          "name": "Table of Contents",
+          "slug": "table-of-contents",
+          "description": "A rail of bars in the page margin, one per heading and shorter for each level down, that opens into links when a mouse rests on it. The row under the pointer stays where its bar was while the others spread, the current section follows the scroll, and the labels sit on the page or on a card, on the left or the right.",
+          "category": "Components",
+          "preview_url": "https://www.fluidfunctionalism.com/docs/table-of-contents",
+          "source_url": "https://www.fluidfunctionalism.com/r/table-of-contents.json",
+          "foundation_hint": "mixed",
+          "styling_hint": "tailwind-css",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [
+            "motion",
+            "utils",
+            "https://www.fluidfunctionalism.com/r/springs.json",
+            "https://www.fluidfunctionalism.com/r/font-weight.json",
+            "https://www.fluidfunctionalism.com/r/shape-context.json",
+            "https://www.fluidfunctionalism.com/r/size-context.json",
+            "https://www.fluidfunctionalism.com/r/elevated.json",
+            "https://www.fluidfunctionalism.com/r/use-fluid-hover.json",
+            "https://www.fluidfunctionalism.com/r/tooltip.json",
+            "https://www.fluidfunctionalism.com/r/scroll-area.json",
+            "https://www.fluidfunctionalism.com/r/tokens.json",
+            "https://www.fluidfunctionalism.com/r/type-scale.json"
+          ],
+          "license": "unverified",
+          "source_license_hint": "unverified",
+          "foundation_evidence": "Official documentation states that components ship in Radix and Base UI flavors. The catalog prefers paired Base UI registry items and otherwise keeps only compatible native implementations; verify the exact registry item and dependency graph before recommending or porting.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true,
+          "registry_slug": "table-of-contents"
+        },
+        {
+          "source_id": "fluid-functionalism",
+          "library": "Fluid Functionalism",
           "name": "Tabs",
           "slug": "tabs",
           "description": "Horizontal tab navigation with fluid hover, animated pill selection indicator, and fluid font-weight transitions. Radix flavor.",
@@ -7267,7 +7265,7 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-14T10:22:37+00:00",
+      "last_checked_at": "2026-12-15T09:13:55+00:00",
       "last_success_at": "2026-09-27T12:20:47+00:00",
       "error": null,
       "fetch": {
@@ -8698,7 +8696,7 @@
         "styling": "unstyled"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-14T10:22:37+00:00",
+      "last_checked_at": "2026-12-15T09:13:55+00:00",
       "last_success_at": "2026-10-26T03:04:23+00:00",
       "error": null,
       "fetch": {
@@ -9534,17 +9532,17 @@
         "styling": "stylex"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-14T10:22:37+00:00",
-      "last_success_at": "2026-12-14T10:22:14+00:00",
+      "last_checked_at": "2026-12-15T09:13:55+00:00",
+      "last_success_at": "2026-12-15T09:06:04+00:00",
       "error": null,
       "fetch": {
         "https://api.github.com/repos/facebook/astryx/git/trees/main?recursive=1": {
-          "etag": "W/\"8d9d6f37291ee8ebfd42ec466f2250ed0efd63a3199edfe931dd31abd52e66d7\"",
-          "last_modified": "Mon, 14 Dec 2026 09:58:54 GMT"
+          "etag": "W/\"64107335997b3ae239bf26a9fd2e8f3224d0b7420aad4ea54b6e189bb515b551\"",
+          "last_modified": "Tue, 15 Dec 2026 08:53:33 GMT"
         },
         "https://astryx.atmeta.com/sitemap.xml": {
-          "etag": "\"b022776e8c7cd89f1a684088a12b2f3e\"",
-          "last_modified": "Mon, 14 Dec 2026 10:00:59 GMT"
+          "etag": "\"27ef781aac65eded3b16e17901629dc2\"",
+          "last_modified": "Tue, 15 Dec 2026 08:31:00 GMT"
         }
       },
       "config_sha256": "b057683b91cd4609a8c2d2317202490f877861b8f4a0978d0fc392121638921c",
@@ -11972,6 +11970,28 @@
         {
           "source_id": "astryx",
           "library": "Astryx",
+          "name": "ListInput",
+          "slug": "ListInput",
+          "description": "",
+          "category": "Components",
+          "preview_url": "https://astryx.atmeta.com/components/ListInput",
+          "source_url": "https://github.com/facebook/astryx/blob/main/packages/core/src/ListInput/ListInput.tsx",
+          "foundation_hint": "custom",
+          "styling_hint": "stylex",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [],
+          "license": "unverified",
+          "source_license_hint": "MIT",
+          "foundation_evidence": "Official Astryx documentation and public repository describe React components authored with StyleX; verify each exact component and its internal dependencies before Port.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true
+        },
+        {
+          "source_id": "astryx",
+          "library": "Astryx",
           "name": "ListItem",
           "slug": "ListItem",
           "description": "",
@@ -14048,17 +14068,17 @@
         "styling": "antd-style"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-14T10:22:37+00:00",
-      "last_success_at": "2026-12-14T05:42:13+00:00",
+      "last_checked_at": "2026-12-15T09:13:55+00:00",
+      "last_success_at": "2026-12-15T09:06:04+00:00",
       "error": null,
       "fetch": {
         "https://ui.lobehub.com/llms.txt": {
           "etag": "W/\"a83356a9d6612df2caadfb4445aec3df\"",
-          "last_modified": "Sun, 06 Dec 2026 18:22:46 GMT"
+          "last_modified": "Sun, 06 Dec 2026 03:57:41 GMT"
         },
         "https://api.github.com/repos/lobehub/lobe-ui/git/trees/master?recursive=1": {
-          "etag": "W/\"6d20d5de24074848e6b5bc47795a1dba057fbad276618655617d31d538bdf44f\"",
-          "last_modified": "Sun, 13 Dec 2026 07:43:56 GMT"
+          "etag": "W/\"093f2c3c1020ce23040ec901cc531580f6dba6d53f192edee6a934bb9af07682\"",
+          "last_modified": "Tue, 15 Dec 2026 05:07:08 GMT"
         }
       },
       "config_sha256": "bc6f51482649ada956447dda3759655073c01d2037d8e1415d3c8532621acc4e",
