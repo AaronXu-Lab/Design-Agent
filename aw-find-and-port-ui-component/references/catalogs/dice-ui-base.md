@@ -3,8 +3,8 @@
 Dice UI 的 Base UI 组件变体。
 
 - Status: `fresh`
-- Last checked: `2026-12-15T09:13:55+00:00`
-- Last successful refresh: `2026-12-15T09:06:04+00:00`
+- Last checked: `2026-12-22T06:14:39+00:00`
+- Last successful refresh: `2026-12-22T06:14:39+00:00`
 - Discovery leads: `49`
 - Source type hint: `{'foundation': 'base-ui', 'styling': 'tailwind-css'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.

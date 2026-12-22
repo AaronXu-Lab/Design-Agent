@@ -3,9 +3,9 @@
 Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移植时须核验内部模块与样式转换。
 
 - Status: `fresh`
-- Last checked: `2026-12-15T09:13:55+00:00`
-- Last successful refresh: `2026-12-15T09:06:04+00:00`
-- Discovery leads: `205`
+- Last checked: `2026-12-22T06:14:39+00:00`
+- Last successful refresh: `2026-12-22T06:14:39+00:00`
+- Discovery leads: `206`
 - Source type hint: `{'foundation': 'custom', 'styling': 'stylex'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.
 
@@ -56,6 +56,7 @@ Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移�
 | ClickableCard | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/ClickableCard) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/ClickableCard/ClickableCard.tsx) |
 | Code | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Code) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Code/Code.tsx) |
 | CodeBlock | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/CodeBlock) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/CodeBlock/CodeBlock.tsx) |
+| CodeDiff | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/CodeDiff) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/CodeDiff/CodeDiff.tsx) |
 | Collapsible | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Collapsible) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Collapsible/Collapsible.tsx) |
 | CollapsibleGroup | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/CollapsibleGroup) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Collapsible/CollapsibleGroup.tsx) |
 | CommandPalette | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/CommandPalette) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/CommandPalette/CommandPalette.tsx) |

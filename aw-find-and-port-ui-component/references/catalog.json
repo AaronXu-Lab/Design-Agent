@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-15T09:13:55+00:00",
+  "generated_at": "2026-12-22T06:14:39+00:00",
   "sources": {
     "shadcn-base": {
       "id": "shadcn-base",
@@ -10,10 +10,10 @@
         "foundation": "base-ui",
         "styling": "tailwind-css"
       },
-      "status": "stale",
-      "last_checked_at": "2026-12-15T09:13:55+00:00",
+      "status": "fresh",
+      "last_checked_at": "2026-12-22T06:14:39+00:00",
       "last_success_at": "2026-09-28T08:33:48+00:00",
-      "error": "TimeoutExpired: Command '['npx', '-y', 'shadcn@latest', 'list', '@shadcn', '--json', '--limit', '100']' timed out after 60 seconds",
+      "error": null,
       "fetch": {
         "command:npx -y shadcn@latest list @shadcn --json --limit 100": {
           "sha256": "0f25787be0f1a500193634da8629c193b74c5a71906432c5fe3d87960238a298"
@@ -1374,13 +1374,13 @@
         "styling": "unverified"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-15T09:13:55+00:00",
-      "last_success_at": "2026-12-15T09:13:55+00:00",
+      "last_checked_at": "2026-12-22T06:14:39+00:00",
+      "last_success_at": "2026-12-22T06:14:39+00:00",
       "error": null,
       "fetch": {
         "https://coss.com/ui/llms.txt": {
           "etag": "\"fe45cebe6ceebed9a88d9beafc22adfe\"",
-          "last_modified": "Mon, 07 Dec 2026 19:49:04 GMT"
+          "last_modified": "Mon, 21 Dec 2026 07:51:03 GMT"
         }
       },
       "config_sha256": "dd76b6683468c97e7b62d53aa6d95370693ebd136c11071268f34ba2ae7459e5",
@@ -2606,17 +2606,17 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-15T09:13:55+00:00",
-      "last_success_at": "2026-12-15T09:06:04+00:00",
+      "last_checked_at": "2026-12-22T06:14:39+00:00",
+      "last_success_at": "2026-12-22T06:14:39+00:00",
       "error": null,
       "fetch": {
         "https://diceui.com/r/base-vega/registry.json": {
-          "etag": "\"8c6adab00b83fc8062fe2b43c17aec53\"",
-          "last_modified": "Tue, 15 Dec 2026 09:07:44 GMT"
+          "etag": "\"115186e4804cc93c0d10b247407d4ab2\"",
+          "last_modified": "Tue, 22 Dec 2026 06:15:10 GMT"
         },
         "https://diceui.com/sitemap.xml": {
-          "etag": "\"e1f857d8b581cc6b5979a908729fe281\"",
-          "last_modified": "Tue, 15 Dec 2026 00:54:40 GMT"
+          "etag": "\"990e9d1c990f45d8372b950ebacd495e\"",
+          "last_modified": "Mon, 21 Dec 2026 17:08:21 GMT"
         }
       },
       "config_sha256": "90af17f4cecdcd519c1bdb29cbb7b8aaa080bef27af1b514395ecc05e8e321fc",
@@ -3960,13 +3960,13 @@
         "styling": "unverified"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-15T09:13:55+00:00",
-      "last_success_at": "2026-12-15T09:13:55+00:00",
+      "last_checked_at": "2026-12-22T06:14:39+00:00",
+      "last_success_at": "2026-12-22T06:14:39+00:00",
       "error": null,
       "fetch": {
         "https://api.github.com/repos/keenthemes/reui/git/trees/main?recursive=1": {
-          "etag": "W/\"438e4b2e1403bf20badf6a438b22c1ad8747bb4fc7dffd8474483f73b01b5481\"",
-          "last_modified": "Tue, 15 Dec 2026 08:01:54 GMT"
+          "etag": "W/\"b1f439c360aa3fbe843cd3856db8f18d60ed33c9781b577cc621ae877dacc0cb\"",
+          "last_modified": "Tue, 22 Dec 2026 04:48:25 GMT"
         }
       },
       "config_sha256": "75ea0fc4a6799d31b8d90fd783bb4365b8a65ddbae8ccb2e0ab24ab197ed1f83",
@@ -5918,13 +5918,13 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-15T09:13:55+00:00",
-      "last_success_at": "2026-12-15T09:06:04+00:00",
+      "last_checked_at": "2026-12-22T06:14:39+00:00",
+      "last_success_at": "2026-12-22T06:14:39+00:00",
       "error": null,
       "fetch": {
         "https://www.fluidfunctionalism.com/r/registry.json": {
-          "etag": "\"97f83140933f896e2094dba5ff087375\"",
-          "last_modified": "Mon, 14 Dec 2026 18:09:51 GMT"
+          "etag": "\"2c0e02d6c22a61f0e55a46302e870201\"",
+          "last_modified": "Mon, 21 Dec 2026 03:08:13 GMT"
         }
       },
       "config_sha256": "b6a894d6f983b559d11bae33a6d6a5323c815909d08d6243d441db3b3fefa030",
@@ -5964,6 +5964,86 @@
           "verification_status": "unverified",
           "requires_verification": true,
           "registry_slug": "accordion"
+        },
+        {
+          "source_id": "fluid-functionalism",
+          "library": "Fluid Functionalism",
+          "name": "Ask User Questions",
+          "slug": "ask-user-questions",
+          "description": "Stepped question flow with numbered options, keyboard shortcuts (1–9), single or multi-select, inline 'other' text input, optional skip, fluid hover, and multi-question navigation. Auto-advances on selection in single-select.",
+          "category": "Components",
+          "preview_url": "https://www.fluidfunctionalism.com/docs/ask-user-questions",
+          "source_url": "https://www.fluidfunctionalism.com/r/ask-user-questions.json",
+          "foundation_hint": "base-ui",
+          "styling_hint": "tailwind-css",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [
+            "motion",
+            "@base-ui/react@^1.9.0",
+            "utils",
+            "https://www.fluidfunctionalism.com/r/springs.json",
+            "https://www.fluidfunctionalism.com/r/font-weight.json",
+            "https://www.fluidfunctionalism.com/r/shape-context.json",
+            "https://www.fluidfunctionalism.com/r/icon-context.json",
+            "https://www.fluidfunctionalism.com/r/use-fluid-hover.json",
+            "https://www.fluidfunctionalism.com/r/use-merge-split.json",
+            "https://www.fluidfunctionalism.com/r/button.json",
+            "https://www.fluidfunctionalism.com/r/size-context.json",
+            "https://www.fluidfunctionalism.com/r/tokens.json",
+            "https://www.fluidfunctionalism.com/r/type-scale.json",
+            "https://www.fluidfunctionalism.com/r/key-cap.json"
+          ],
+          "license": "unverified",
+          "source_license_hint": "unverified",
+          "foundation_evidence": "Official documentation states that components ship in Radix and Base UI flavors. The catalog prefers paired Base UI registry items and otherwise keeps only compatible native implementations; verify the exact registry item and dependency graph before recommending or porting.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true,
+          "registry_slug": "ask-user-questions"
+        },
+        {
+          "source_id": "fluid-functionalism",
+          "library": "Fluid Functionalism",
+          "name": "Autocomplete",
+          "slug": "autocomplete",
+          "description": "Free-text field that suggests as you type: the rest of the best match shows inline after the caret with a Tab cap, rows draw the match heavier, a keyboard path marked by ↓ and ↵, fluid hover, spring-animated popover, limit with an N more line, and async loading. Radix flavor (Popover + hand-rolled listbox).",
+          "category": "Components",
+          "preview_url": "https://www.fluidfunctionalism.com/docs/autocomplete",
+          "source_url": "https://www.fluidfunctionalism.com/r/autocomplete.json",
+          "foundation_hint": "radix-ui",
+          "styling_hint": "tailwind-css",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [
+            "@radix-ui/react-popover",
+            "motion",
+            "lucide-react",
+            "utils",
+            "https://www.fluidfunctionalism.com/r/springs.json",
+            "https://www.fluidfunctionalism.com/r/font-weight.json",
+            "https://www.fluidfunctionalism.com/r/shape-context.json",
+            "https://www.fluidfunctionalism.com/r/surface-context.json",
+            "https://www.fluidfunctionalism.com/r/surface-classes.json",
+            "https://www.fluidfunctionalism.com/r/icon-context.json",
+            "https://www.fluidfunctionalism.com/r/use-fluid-hover.json",
+            "https://www.fluidfunctionalism.com/r/elevated.json",
+            "https://www.fluidfunctionalism.com/r/scroll-area.json",
+            "https://www.fluidfunctionalism.com/r/popup.json",
+            "https://www.fluidfunctionalism.com/r/size-context.json",
+            "https://www.fluidfunctionalism.com/r/key-cap.json",
+            "https://www.fluidfunctionalism.com/r/tokens.json",
+            "https://www.fluidfunctionalism.com/r/type-scale.json"
+          ],
+          "license": "unverified",
+          "source_license_hint": "unverified",
+          "foundation_evidence": "Official documentation states that components ship in Radix and Base UI flavors. The catalog prefers paired Base UI registry items and otherwise keeps only compatible native implementations; verify the exact registry item and dependency graph before recommending or porting.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true,
+          "registry_slug": "autocomplete"
         },
         {
           "source_id": "fluid-functionalism",
@@ -6453,7 +6533,8 @@
             "https://www.fluidfunctionalism.com/r/tabs.json",
             "https://www.fluidfunctionalism.com/r/tokens.json",
             "https://www.fluidfunctionalism.com/r/type-scale.json",
-            "https://www.fluidfunctionalism.com/r/key-cap.json"
+            "https://www.fluidfunctionalism.com/r/key-cap.json",
+            "https://www.fluidfunctionalism.com/r/shortcut.json"
           ],
           "license": "unverified",
           "source_license_hint": "unverified",
@@ -6841,6 +6922,67 @@
         {
           "source_id": "fluid-functionalism",
           "library": "Fluid Functionalism",
+          "name": "Kbd",
+          "slug": "kbd",
+          "description": "Keys and shortcuts in the library's one filled cap: Kbd for a key, KbdGroup for a combo written once (\"mod+k\") and drawn for the reader's platform, and useKeyboardShortcut to listen for the same string.",
+          "category": "Components",
+          "preview_url": "https://www.fluidfunctionalism.com/docs/kbd",
+          "source_url": "https://www.fluidfunctionalism.com/r/kbd.json",
+          "foundation_hint": "mixed",
+          "styling_hint": "tailwind-css",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [
+            "utils",
+            "https://www.fluidfunctionalism.com/r/key-cap.json",
+            "https://www.fluidfunctionalism.com/r/shortcut.json"
+          ],
+          "license": "unverified",
+          "source_license_hint": "unverified",
+          "foundation_evidence": "Official documentation states that components ship in Radix and Base UI flavors. The catalog prefers paired Base UI registry items and otherwise keeps only compatible native implementations; verify the exact registry item and dependency graph before recommending or porting.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true,
+          "registry_slug": "kbd"
+        },
+        {
+          "source_id": "fluid-functionalism",
+          "library": "Fluid Functionalism",
+          "name": "Number Field",
+          "slug": "number-field",
+          "description": "Numeric field in the Input's hairline: inset minus and plus buttons that repeat while held, a label you drag sideways to scrub, Shift and Alt step sizes, and Intl.NumberFormat display (currency, percent, units) that typed text is parsed back through.",
+          "category": "Components",
+          "preview_url": "https://www.fluidfunctionalism.com/docs/number-field",
+          "source_url": "https://www.fluidfunctionalism.com/r/number-field.json",
+          "foundation_hint": "mixed",
+          "styling_hint": "tailwind-css",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [
+            "lucide-react",
+            "utils",
+            "https://www.fluidfunctionalism.com/r/font-weight.json",
+            "https://www.fluidfunctionalism.com/r/icon-context.json",
+            "https://www.fluidfunctionalism.com/r/shape-context.json",
+            "https://www.fluidfunctionalism.com/r/size-context.json",
+            "https://www.fluidfunctionalism.com/r/tokens.json",
+            "https://www.fluidfunctionalism.com/r/type-scale.json",
+            "https://www.fluidfunctionalism.com/r/input.json",
+            "https://www.fluidfunctionalism.com/r/use-fluid-hover.json"
+          ],
+          "license": "unverified",
+          "source_license_hint": "unverified",
+          "foundation_evidence": "Official documentation states that components ship in Radix and Base UI flavors. The catalog prefers paired Base UI registry items and otherwise keeps only compatible native implementations; verify the exact registry item and dependency graph before recommending or porting.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true,
+          "registry_slug": "number-field"
+        },
+        {
+          "source_id": "fluid-functionalism",
+          "library": "Fluid Functionalism",
           "name": "Radio Group",
           "slug": "radio-group",
           "description": "Animated radio group with fluid hover, spring-animated selection dot, and optional Radix UI integration. Supports both controlled index and value-based APIs.",
@@ -7224,6 +7366,39 @@
         {
           "source_id": "fluid-functionalism",
           "library": "Fluid Functionalism",
+          "name": "Toolbar",
+          "slug": "toolbar",
+          "description": "A row or column of related controls with one tab stop: arrows, Home and End move between items, one fluid hover fill glides under the pointer, icon buttons name themselves with a tooltip, and typed groups make single or multiple toggles.",
+          "category": "Components",
+          "preview_url": "https://www.fluidfunctionalism.com/docs/toolbar",
+          "source_url": "https://www.fluidfunctionalism.com/r/toolbar.json",
+          "foundation_hint": "mixed",
+          "styling_hint": "tailwind-css",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [
+            "motion",
+            "utils",
+            "https://www.fluidfunctionalism.com/r/shape-context.json",
+            "https://www.fluidfunctionalism.com/r/size-context.json",
+            "https://www.fluidfunctionalism.com/r/use-fluid-hover.json",
+            "https://www.fluidfunctionalism.com/r/button.json",
+            "https://www.fluidfunctionalism.com/r/tooltip.json",
+            "https://www.fluidfunctionalism.com/r/tokens.json",
+            "https://www.fluidfunctionalism.com/r/type-scale.json"
+          ],
+          "license": "unverified",
+          "source_license_hint": "unverified",
+          "foundation_evidence": "Official documentation states that components ship in Radix and Base UI flavors. The catalog prefers paired Base UI registry items and otherwise keeps only compatible native implementations; verify the exact registry item and dependency graph before recommending or porting.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true,
+          "registry_slug": "toolbar"
+        },
+        {
+          "source_id": "fluid-functionalism",
+          "library": "Fluid Functionalism",
           "name": "Tooltip",
           "slug": "tooltip",
           "description": "Floating tooltip with spring-based animations, configurable placement, and rich content support.",
@@ -7265,7 +7440,7 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-15T09:13:55+00:00",
+      "last_checked_at": "2026-12-22T06:14:39+00:00",
       "last_success_at": "2026-09-27T12:20:47+00:00",
       "error": null,
       "fetch": {
@@ -8696,12 +8871,12 @@
         "styling": "unstyled"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-15T09:13:55+00:00",
-      "last_success_at": "2026-10-26T03:04:23+00:00",
+      "last_checked_at": "2026-12-22T06:14:39+00:00",
+      "last_success_at": "2026-12-22T06:14:39+00:00",
       "error": null,
       "fetch": {
         "https://base-ui.com/llms.txt": {
-          "etag": "\"c35be34d4f1e72ad81e28339d8ce40d6-ssl\"",
+          "etag": "\"d2647269d269c4a7dff9c1be03e61d91-ssl\"",
           "last_modified": ""
         }
       },
@@ -9062,6 +9237,28 @@
         {
           "source_id": "base-ui-official",
           "library": "Base UI",
+          "name": "Listbox",
+          "slug": "listbox",
+          "description": "A high-quality, unstyled React listbox component for selecting options from an always-visible list.",
+          "category": "Components",
+          "preview_url": "https://base-ui.com/react/components/listbox",
+          "source_url": "https://github.com/mui/base-ui/tree/master/packages/react/src/listbox",
+          "foundation_hint": "base-ui",
+          "styling_hint": "unstyled",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [],
+          "license": "unverified",
+          "source_license_hint": "unverified",
+          "foundation_evidence": "Official Base UI documentation lists the React components; each listed component matches an export in the public MIT-licensed mui/base-ui repository. Verify the exact package source and dependencies before porting.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true
+        },
+        {
+          "source_id": "base-ui-official",
+          "library": "Base UI",
           "name": "Menu",
           "slug": "menu",
           "description": "A high-quality, unstyled React menu component that displays list of actions in a dropdown, enhanced with keyboard navigation.",
@@ -9178,6 +9375,28 @@
           "category": "Components",
           "preview_url": "https://base-ui.com/react/components/otp-field",
           "source_url": "https://github.com/mui/base-ui/tree/master/packages/react/src/otp-field",
+          "foundation_hint": "base-ui",
+          "styling_hint": "unstyled",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [],
+          "license": "unverified",
+          "source_license_hint": "unverified",
+          "foundation_evidence": "Official Base UI documentation lists the React components; each listed component matches an export in the public MIT-licensed mui/base-ui repository. Verify the exact package source and dependencies before porting.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true
+        },
+        {
+          "source_id": "base-ui-official",
+          "library": "Base UI",
+          "name": "Password Field",
+          "slug": "password-field",
+          "description": "A high-quality, unstyled React password field component with a button to reveal or hide the entered password.",
+          "category": "Components",
+          "preview_url": "https://base-ui.com/react/components/password-field",
+          "source_url": "https://github.com/mui/base-ui/tree/master/packages/react/src/password-field",
           "foundation_hint": "base-ui",
           "styling_hint": "unstyled",
           "foundation": "unverified",
@@ -9532,17 +9751,17 @@
         "styling": "stylex"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-15T09:13:55+00:00",
-      "last_success_at": "2026-12-15T09:06:04+00:00",
+      "last_checked_at": "2026-12-22T06:14:39+00:00",
+      "last_success_at": "2026-12-22T06:14:39+00:00",
       "error": null,
       "fetch": {
         "https://api.github.com/repos/facebook/astryx/git/trees/main?recursive=1": {
-          "etag": "W/\"64107335997b3ae239bf26a9fd2e8f3224d0b7420aad4ea54b6e189bb515b551\"",
-          "last_modified": "Tue, 15 Dec 2026 08:53:33 GMT"
+          "etag": "W/\"e669e91391918f1a177acf4a76712e8740ef775e4acf48ad88a5deb127f6fe35\"",
+          "last_modified": "Tue, 22 Dec 2026 06:07:10 GMT"
         },
         "https://astryx.atmeta.com/sitemap.xml": {
-          "etag": "\"27ef781aac65eded3b16e17901629dc2\"",
-          "last_modified": "Tue, 15 Dec 2026 08:31:00 GMT"
+          "etag": "",
+          "last_modified": ""
         }
       },
       "config_sha256": "b057683b91cd4609a8c2d2317202490f877861b8f4a0978d0fc392121638921c",
@@ -10524,6 +10743,28 @@
           "category": "Components",
           "preview_url": "https://astryx.atmeta.com/components/CodeBlock",
           "source_url": "https://github.com/facebook/astryx/blob/main/packages/core/src/CodeBlock/CodeBlock.tsx",
+          "foundation_hint": "custom",
+          "styling_hint": "stylex",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [],
+          "license": "unverified",
+          "source_license_hint": "MIT",
+          "foundation_evidence": "Official Astryx documentation and public repository describe React components authored with StyleX; verify each exact component and its internal dependencies before Port.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true
+        },
+        {
+          "source_id": "astryx",
+          "library": "Astryx",
+          "name": "CodeDiff",
+          "slug": "CodeDiff",
+          "description": "",
+          "category": "Components",
+          "preview_url": "https://astryx.atmeta.com/components/CodeDiff",
+          "source_url": "https://github.com/facebook/astryx/blob/main/packages/core/src/CodeDiff/CodeDiff.tsx",
           "foundation_hint": "custom",
           "styling_hint": "stylex",
           "foundation": "unverified",
@@ -14068,17 +14309,17 @@
         "styling": "antd-style"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-15T09:13:55+00:00",
-      "last_success_at": "2026-12-15T09:06:04+00:00",
+      "last_checked_at": "2026-12-22T06:14:39+00:00",
+      "last_success_at": "2026-12-22T06:14:39+00:00",
       "error": null,
       "fetch": {
         "https://ui.lobehub.com/llms.txt": {
-          "etag": "W/\"a83356a9d6612df2caadfb4445aec3df\"",
-          "last_modified": "Sun, 06 Dec 2026 03:57:41 GMT"
+          "etag": "W/\"dd2773900db281966f6237fddf342ca1\"",
+          "last_modified": "Tue, 22 Dec 2026 04:15:10 GMT"
         },
         "https://api.github.com/repos/lobehub/lobe-ui/git/trees/master?recursive=1": {
-          "etag": "W/\"093f2c3c1020ce23040ec901cc531580f6dba6d53f192edee6a934bb9af07682\"",
-          "last_modified": "Tue, 15 Dec 2026 05:07:08 GMT"
+          "etag": "W/\"d7cf000226070dd8fc3f685cc5447e72ef3bc723183013f6ba456267b765c777\"",
+          "last_modified": "Mon, 21 Dec 2026 08:12:55 GMT"
         }
       },
       "config_sha256": "bc6f51482649ada956447dda3759655073c01d2037d8e1415d3c8532621acc4e",
@@ -19412,7 +19653,7 @@
           "library": "Lobe UI",
           "name": "Table",
           "slug": "table",
-          "description": "Category: Data Display. Data table with antd-shaped columns, local or server sorting, header filters, pagination, row selection, expandable rows, tree data, summary rows, sticky header, fixed columns and virtual scrolling, plus the table atoms it is built from. Outline: When to use, Playground, Basic usage, Row selection, Filter and sorter, Reset filters and sorters, Customized filter panel, Ajax, Expandable row, Tree data, Fixed columns, Loading with fixed columns. Docs: https://ui.lobehub.com/components/table",
+          "description": "Category: Data Display. Data table with antd-shaped columns, local or server sorting, header filters, pagination, row selection, expandable rows, tree data, summary rows, sticky header, fixed columns and virtual scrolling, plus the table atoms it is built from. Outline: When to use, Playground, Basic usage, Row selection, Filter and sorter, Phone list, Reset filters and sorters, Customized filter panel, Ajax, Expandable row, Tree data, Fixed columns. Docs: https://ui.lobehub.com/components/table",
           "category": "Components",
           "preview_url": "https://ui.lobehub.com/components/table",
           "source_url": "https://github.com/lobehub/lobe-ui/blob/master/src/Table/index.ts",

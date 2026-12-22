@@ -25,6 +25,8 @@ Core Rules 源文件沿用项目的规则块（如 `DocRule`），不手写 Mark
 
 正文提及规则指定的关键界面 Label 时，各语言统一用规范英文，并通过项目的 CodeBlock Inline（行内代码）呈现。例如「用户可以放弃本次操作时，用 `Cancel`。」周围的说明按页面语言撰写。
 
+面向设计师的正文描述样式时，尽量用视觉语义（如「切换为强调色」），少写 Color Token、CSS 变量名或实现取值。具体 Token 优先由 Styles 页面或开发说明承载；只有读者确需对照具体 Token 才能完成判断时才保留，并用行内代码呈现。
+
 ## 导航与验收
 
 分类迁移读 [稳定标识](gallery-navigation.md)，Section 操作变化读 [共享页面操作](gallery-page.md#section-头部与深链)。已有链接仍核对目标和锚点；不做全站关联覆盖普查；已知独立案例的入口按 [关联文章](gallery-page.md#关联文章) 检查。

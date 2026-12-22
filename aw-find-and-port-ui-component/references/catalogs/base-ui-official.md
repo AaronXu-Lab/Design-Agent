@@ -3,9 +3,9 @@
 官方无样式 React 基础组件，样式较丑所以参考价值较低。
 
 - Status: `fresh`
-- Last checked: `2026-12-15T09:13:55+00:00`
-- Last successful refresh: `2026-10-26T03:04:23+00:00`
-- Discovery leads: `37`
+- Last checked: `2026-12-22T06:14:39+00:00`
+- Last successful refresh: `2026-12-22T06:14:39+00:00`
+- Discovery leads: `39`
 - Source type hint: `{'foundation': 'base-ui', 'styling': 'unstyled'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.
 
@@ -27,12 +27,14 @@
 | Fieldset | base-ui | unstyled | A high-quality, unstyled React fieldset component with an easily stylable legend. | [Preview](https://base-ui.com/react/components/fieldset) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/fieldset) |
 | Form | base-ui | unstyled | A high-quality, unstyled React form component with consolidated error handling. | [Preview](https://base-ui.com/react/components/form) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/form) |
 | Input | base-ui | unstyled | A high-quality, unstyled React input component. | [Preview](https://base-ui.com/react/components/input) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/input) |
+| Listbox | base-ui | unstyled | A high-quality, unstyled React listbox component for selecting options from an always-visible list. | [Preview](https://base-ui.com/react/components/listbox) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/listbox) |
 | Menu | base-ui | unstyled | A high-quality, unstyled React menu component that displays list of actions in a dropdown, enhanced with keyboard navigation. | [Preview](https://base-ui.com/react/components/menu) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/menu) |
 | Menubar | base-ui | unstyled | A menu bar providing commands and options for your application. | [Preview](https://base-ui.com/react/components/menubar) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/menubar) |
 | Meter | base-ui | unstyled | A high-quality, unstyled React meter component that provides a graphical display of a numeric value. | [Preview](https://base-ui.com/react/components/meter) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/meter) |
 | Navigation Menu | base-ui | unstyled | A high-quality, unstyled React navigation menu component that displays a collection of links and menus for website navigation. | [Preview](https://base-ui.com/react/components/navigation-menu) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/navigation-menu) |
 | Number Field | base-ui | unstyled | A high-quality, unstyled React number field component with increment and decrement buttons, and a scrub area. | [Preview](https://base-ui.com/react/components/number-field) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/number-field) |
 | OTP Field | base-ui | unstyled | A high-quality, unstyled React OTP field component for one-time password and verification code entry. | [Preview](https://base-ui.com/react/components/otp-field) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/otp-field) |
+| Password Field | base-ui | unstyled | A high-quality, unstyled React password field component with a button to reveal or hide the entered password. | [Preview](https://base-ui.com/react/components/password-field) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/password-field) |
 | Popover | base-ui | unstyled | A high-quality, unstyled React popover component that displays an accessible popup anchored to a button. | [Preview](https://base-ui.com/react/components/popover) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/popover) |
 | Preview Card | base-ui | unstyled | A high-quality, unstyled React preview card component for a link that shows a destination preview without interrupting keyboard or screen reader navigation. | [Preview](https://base-ui.com/react/components/preview-card) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/preview-card) |
 | Progress | base-ui | unstyled | A high-quality, unstyled React progress bar component that displays the status of a task that takes a long time. | [Preview](https://base-ui.com/react/components/progress) | [Source](https://github.com/mui/base-ui/tree/master/packages/react/src/progress) |
