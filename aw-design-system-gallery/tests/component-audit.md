@@ -78,6 +78,7 @@
 | 给定事实 | 预期判断及九项归属 |
 | --- | --- |
 | Bar Chart 的默认 render 同时 map 普通、正负混合、全负值三组图表，每条 Properties 又复用整组。 | Playground／Properties 不通过：默认一个图表，每个 value 一个对应图表；混合与全负值若仅验证健壮性归测试。不能因三张都加载成功或尺寸正常判展示合理。 |
+| Symbol 初始显示一个实例，切换到 `outline="auto"` 后为对照底色显示两个实例。 | 第 2 项 Playground 不通过。切换后仍应展示一个 Symbol，并由当前底色决定描边。底色对照属于对应的 Properties 示例。 |
 | Content Group 负责排列／包裹／裁剪调用方提供的项目，并复用子组件展示溢出提示。Collapsible 仅管理展开／收起。 | 两者 Anatomy 均为 —；调用方项目、复用子组件、辅助溢出机制、trigger／panel 或 DOM wrapper 不构成拆解理由。Composition 的真实依赖说明独立判断。 |
 | Checkbox 的同一位置在 checked 显示 Checkmark，indeterminate 显示 Mixed Indicator，二者职责相同且互斥。 | Anatomy 合并为稳定的 Indicator 一行，直白说明 checked 勾号和 indeterminate 横线；图形差异归属性状态，不按渲染分支拆行。 |
 | File Chip 可点击，Gallery 的回调却另造预览浮层或成功消息。 | Playground／Interactive Demo 按交互归属判问题：点击遵循 Button，保留可点击外观和原生反馈，默认无副作用承接，不额外打开伪预览；自身关闭／移除仍真实运行。 |
