@@ -3,9 +3,9 @@
 Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移植时须核验内部模块与样式转换。
 
 - Status: `fresh`
-- Last checked: `2026-12-22T06:14:39+00:00`
-- Last successful refresh: `2026-12-22T06:14:39+00:00`
-- Discovery leads: `206`
+- Last checked: `2026-12-25T06:37:01+00:00`
+- Last successful refresh: `2026-12-25T06:37:01+00:00`
+- Discovery leads: `210`
 - Source type hint: `{'foundation': 'custom', 'styling': 'stylex'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.
 
@@ -152,6 +152,9 @@ Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移�
 | ResizeHandle | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/ResizeHandle) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Resizable/ResizeHandle.tsx) |
 | RichTextEditor | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/RichTextEditor) | — |
 | RichTextEditorAutoLinkPlugin | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/RichTextEditorAutoLinkPlugin) | — |
+| RichTextEditorLinkPopoverPlugin | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/RichTextEditorLinkPopoverPlugin) | — |
+| RichTextEditorSelectionToolbar | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/RichTextEditorSelectionToolbar) | — |
+| RichTextEditorTablePlugin | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/RichTextEditorTablePlugin) | — |
 | RichTextEditorToolbar | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/RichTextEditorToolbar) | — |
 | RichTextView | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/RichTextView) | — |
 | ScrollableArea | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/ScrollableArea) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/ScrollableArea/ScrollableArea.tsx) |
@@ -179,6 +182,7 @@ Meta 公开的 React／StyleX 设计系统；目录索引为组件线索，移�
 | SyntaxTheme | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/SyntaxTheme) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/theme/syntax/SyntaxTheme.tsx) |
 | Tab | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Tab) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/TabList/Tab.tsx) |
 | Table | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/Table) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Table/Table.tsx) |
+| tableAccessibilityGrid | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/tableAccessibilityGrid) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Table/plugins/accessibility/tableAccessibilityGrid.tsx) |
 | TableBody | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/TableBody) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Table/TableBody.tsx) |
 | TableCell | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/TableCell) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Table/TableCell.tsx) |
 | TableFooter | custom | stylex |  | [Preview](https://astryx.atmeta.com/components/TableFooter) | [Source](https://github.com/facebook/astryx/blob/main/packages/core/src/Table/TableFooter.tsx) |

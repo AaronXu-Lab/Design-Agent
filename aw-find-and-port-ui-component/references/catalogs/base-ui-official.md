@@ -3,7 +3,7 @@
 官方无样式 React 基础组件，样式较丑所以参考价值较低。
 
 - Status: `fresh`
-- Last checked: `2026-12-22T06:14:39+00:00`
+- Last checked: `2026-12-25T06:37:01+00:00`
 - Last successful refresh: `2026-12-22T06:14:39+00:00`
 - Discovery leads: `39`
 - Source type hint: `{'foundation': 'base-ui', 'styling': 'unstyled'}`

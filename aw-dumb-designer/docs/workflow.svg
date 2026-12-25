@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img">
+<title>ADM 水平原型</title>
+<desc>核对权限和需求，用五个组件搭建原型。能实现的交互串联并验证，其余标明缺口。</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;text-anchor:middle;fill:#203447;font-size:14px}.h{font-size:18px;font-weight:600}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#52606d"/></marker></defs>
+<rect width="1200" height="680" fill="#f7f9fb"/>
+<text x="600" y="48" style="font-size:30px;font-weight:700">搭建 ADM 可点击原型</text>
+<g transform="translate(600 80)">
+<rect x="-230" width="460" height="76" rx="14" fill="#ffffff" stroke="#9eacb8" stroke-width="2"/>
+<text class="h" y="31">核对 ADM 权限与需求</text><text y="56">列出本次涉及的入口、字段、操作和返回路径</text>
+</g>
+<g transform="translate(600 192)">
+<rect x="-230" width="460" height="76" rx="14" fill="#edf6ff" stroke="#287bbb" stroke-width="2"/>
+<text class="h" y="31">用五个基础组件铺齐界面</text><text y="56">保留已有业务模块和数据契约，按需使用 aw-design-fake</text>
+</g>
+<path d="M600 304L780 362L600 420L420 362Z" fill="#fff7e6" stroke="#c98312" stroke-width="2"/>
+<text class="h" x="600" y="368">能等价实现该交互吗？</text>
+<text x="360" y="350">是</text><text x="840" y="350">否</text>
+<g transform="translate(310 438)">
+<rect x="-230" width="460" height="76" rx="14" fill="#edf6ff" stroke="#287bbb" stroke-width="2"/>
+<text class="h" y="31">串联可用操作</text><text y="56">处理选择、提交、取消、返回和异常反馈</text>
+</g>
+<g transform="translate(890 438)">
+<rect x="-230" width="460" height="76" rx="14" fill="#fff7e6" stroke="#c98312" stroke-width="2"/>
+<text class="h" y="31">标明能力缺口</text><text y="56">保留入口和可用路径，不伪造成功结果</text>
+</g>
+<g transform="translate(600 574)">
+<rect x="-230" width="460" height="76" rx="14" fill="#edf9f1" stroke="#2e8b54" stroke-width="2"/>
+<text class="h" y="31">验证关键路径并交付骨架</text><text y="56">核对组件范围，说明已跑通、模拟、缺失和未验证的部分</text>
+</g>
+<path d="M600 156V192" fill="none" stroke="#52606d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M600 268V304" fill="none" stroke="#52606d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M420 362H310V438" fill="none" stroke="#52606d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M780 362H890V438" fill="none" stroke="#52606d" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M310 514V542H890V514" fill="none" stroke="#52606d" stroke-width="2.5"/>
+<path d="M600 542V574" fill="none" stroke="#52606d" stroke-width="2.5" marker-end="url(#a)"/>
+</svg>

@@ -3,9 +3,9 @@
 Dice UI 的 Base UI 组件变体。
 
 - Status: `fresh`
-- Last checked: `2026-12-22T06:14:39+00:00`
-- Last successful refresh: `2026-12-22T06:14:39+00:00`
-- Discovery leads: `49`
+- Last checked: `2026-12-25T06:37:01+00:00`
+- Last successful refresh: `2026-12-25T06:37:01+00:00`
+- Discovery leads: `51`
 - Source type hint: `{'foundation': 'base-ui', 'styling': 'tailwind-css'}`
 - Evidence: index metadata only; verify exact source, behavior, dependencies and license.
 
@@ -49,6 +49,7 @@ Dice UI 的 Base UI 组件变体。
 | Scroller | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/scroller) | [Source](https://diceui.com/r/base-vega/scroller.json) |
 | Segmented Input | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/segmented-input) | [Source](https://diceui.com/r/base-vega/segmented-input.json) |
 | Selection Toolbar | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/selection-toolbar) | [Source](https://diceui.com/r/base-vega/selection-toolbar.json) |
+| Shortcuts Dialog | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/shortcuts-dialog) | [Source](https://diceui.com/r/base-vega/shortcuts-dialog.json) |
 | Sortable | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/sortable) | [Source](https://diceui.com/r/base-vega/sortable.json) |
 | Speed Dial | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/speed-dial) | [Source](https://diceui.com/r/base-vega/speed-dial.json) |
 | Stack | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/stack) | [Source](https://diceui.com/r/base-vega/stack.json) |
@@ -57,6 +58,7 @@ Dice UI 的 Base UI 组件变体。
 | Stepper | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/stepper) | [Source](https://diceui.com/r/base-vega/stepper.json) |
 | Swap | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/swap) | [Source](https://diceui.com/r/base-vega/swap.json) |
 | Tags Input | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/tags-input) | [Source](https://diceui.com/r/base-vega/tags-input.json) |
+| Tail View | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/tail-view) | [Source](https://diceui.com/r/base-vega/tail-view.json) |
 | Time Picker | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/time-picker) | [Source](https://diceui.com/r/base-vega/time-picker.json) |
 | Timeline | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/timeline) | [Source](https://diceui.com/r/base-vega/timeline.json) |
 | Tour | base-ui | tailwind-css |  | [Preview](https://diceui.com/docs/components/base/tour) | [Source](https://diceui.com/r/base-vega/tour.json) |

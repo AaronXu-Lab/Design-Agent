@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T06:14:39+00:00",
+  "generated_at": "2026-12-25T06:37:01+00:00",
   "sources": {
     "shadcn-base": {
       "id": "shadcn-base",
@@ -11,7 +11,7 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-22T06:14:39+00:00",
+      "last_checked_at": "2026-12-25T06:37:01+00:00",
       "last_success_at": "2026-09-28T08:33:48+00:00",
       "error": null,
       "fetch": {
@@ -1374,8 +1374,8 @@
         "styling": "unverified"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-22T06:14:39+00:00",
-      "last_success_at": "2026-12-22T06:14:39+00:00",
+      "last_checked_at": "2026-12-25T06:37:01+00:00",
+      "last_success_at": "2026-12-25T06:37:01+00:00",
       "error": null,
       "fetch": {
         "https://coss.com/ui/llms.txt": {
@@ -2606,17 +2606,17 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-22T06:14:39+00:00",
-      "last_success_at": "2026-12-22T06:14:39+00:00",
+      "last_checked_at": "2026-12-25T06:37:01+00:00",
+      "last_success_at": "2026-12-25T06:37:01+00:00",
       "error": null,
       "fetch": {
         "https://diceui.com/r/base-vega/registry.json": {
-          "etag": "\"115186e4804cc93c0d10b247407d4ab2\"",
-          "last_modified": "Tue, 22 Dec 2026 06:15:10 GMT"
+          "etag": "\"eb246713fefa8e35f51116f6bfa1c9b2\"",
+          "last_modified": "Fri, 25 Dec 2026 06:37:23 GMT"
         },
         "https://diceui.com/sitemap.xml": {
-          "etag": "\"990e9d1c990f45d8372b950ebacd495e\"",
-          "last_modified": "Mon, 21 Dec 2026 17:08:21 GMT"
+          "etag": "\"326cec9ffa16393680b1cc7273feb9e5\"",
+          "last_modified": "Thu, 24 Dec 2026 23:53:48 GMT"
         }
       },
       "config_sha256": "90af17f4cecdcd519c1bdb29cbb7b8aaa080bef27af1b514395ecc05e8e321fc",
@@ -3659,6 +3659,35 @@
         {
           "source_id": "dice-ui-base",
           "library": "Dice UI Base",
+          "name": "Shortcuts Dialog",
+          "slug": "shortcuts-dialog",
+          "description": "",
+          "category": "Components",
+          "preview_url": "https://diceui.com/docs/components/base/shortcuts-dialog",
+          "source_url": "https://diceui.com/r/base-vega/shortcuts-dialog.json",
+          "foundation_hint": "base-ui",
+          "styling_hint": "tailwind-css",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [
+            "cn",
+            "@base-ui/react",
+            "@base-ui/utils@0.5.0",
+            "dialog",
+            "input-group",
+            "@diceui/shortcut-recorder"
+          ],
+          "license": "unverified",
+          "source_license_hint": "unverified",
+          "foundation_evidence": "Official Dice UI base-vega registry item and Base documentation path are both present.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true
+        },
+        {
+          "source_id": "dice-ui-base",
+          "library": "Dice UI Base",
           "name": "Sortable",
           "slug": "sortable",
           "description": "",
@@ -3869,6 +3898,34 @@
         {
           "source_id": "dice-ui-base",
           "library": "Dice UI Base",
+          "name": "Tail View",
+          "slug": "tail-view",
+          "description": "",
+          "category": "Components",
+          "preview_url": "https://diceui.com/docs/components/base/tail-view",
+          "source_url": "https://diceui.com/r/base-vega/tail-view.json",
+          "foundation_hint": "base-ui",
+          "styling_hint": "tailwind-css",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [
+            "cn",
+            "@base-ui/utils@0.5.0",
+            "@tanstack/react-virtual",
+            "button",
+            "input-group"
+          ],
+          "license": "unverified",
+          "source_license_hint": "unverified",
+          "foundation_evidence": "Official Dice UI base-vega registry item and Base documentation path are both present.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true
+        },
+        {
+          "source_id": "dice-ui-base",
+          "library": "Dice UI Base",
           "name": "Time Picker",
           "slug": "time-picker",
           "description": "",
@@ -3960,7 +4017,7 @@
         "styling": "unverified"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-22T06:14:39+00:00",
+      "last_checked_at": "2026-12-25T06:37:01+00:00",
       "last_success_at": "2026-12-22T06:14:39+00:00",
       "error": null,
       "fetch": {
@@ -5918,7 +5975,7 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-22T06:14:39+00:00",
+      "last_checked_at": "2026-12-25T06:37:01+00:00",
       "last_success_at": "2026-12-22T06:14:39+00:00",
       "error": null,
       "fetch": {
@@ -7440,7 +7497,7 @@
         "styling": "tailwind-css"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-22T06:14:39+00:00",
+      "last_checked_at": "2026-12-25T06:37:01+00:00",
       "last_success_at": "2026-09-27T12:20:47+00:00",
       "error": null,
       "fetch": {
@@ -8871,7 +8928,7 @@
         "styling": "unstyled"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-22T06:14:39+00:00",
+      "last_checked_at": "2026-12-25T06:37:01+00:00",
       "last_success_at": "2026-12-22T06:14:39+00:00",
       "error": null,
       "fetch": {
@@ -9751,16 +9808,16 @@
         "styling": "stylex"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-22T06:14:39+00:00",
-      "last_success_at": "2026-12-22T06:14:39+00:00",
+      "last_checked_at": "2026-12-25T06:37:01+00:00",
+      "last_success_at": "2026-12-25T06:37:01+00:00",
       "error": null,
       "fetch": {
         "https://api.github.com/repos/facebook/astryx/git/trees/main?recursive=1": {
-          "etag": "W/\"e669e91391918f1a177acf4a76712e8740ef775e4acf48ad88a5deb127f6fe35\"",
-          "last_modified": "Tue, 22 Dec 2026 06:07:10 GMT"
+          "etag": "W/\"f64d4b421bba20d7434283713415e99677061f227a38367753cc6f8b6a95fc01\"",
+          "last_modified": "Fri, 25 Dec 2026 06:32:46 GMT"
         },
         "https://astryx.atmeta.com/sitemap.xml": {
-          "etag": "",
+          "etag": "\"1a5d5187fdab8e66f3d354423006e824\"",
           "last_modified": ""
         }
       },
@@ -12871,6 +12928,72 @@
         {
           "source_id": "astryx",
           "library": "Astryx",
+          "name": "RichTextEditorLinkPopoverPlugin",
+          "slug": "RichTextEditorLinkPopoverPlugin",
+          "description": "",
+          "category": "Components",
+          "preview_url": "https://astryx.atmeta.com/components/RichTextEditorLinkPopoverPlugin",
+          "source_url": null,
+          "foundation_hint": "custom",
+          "styling_hint": "stylex",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [],
+          "license": "unverified",
+          "source_license_hint": "MIT",
+          "foundation_evidence": "Official Astryx documentation and public repository describe React components authored with StyleX; verify each exact component and its internal dependencies before Port.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true
+        },
+        {
+          "source_id": "astryx",
+          "library": "Astryx",
+          "name": "RichTextEditorSelectionToolbar",
+          "slug": "RichTextEditorSelectionToolbar",
+          "description": "",
+          "category": "Components",
+          "preview_url": "https://astryx.atmeta.com/components/RichTextEditorSelectionToolbar",
+          "source_url": null,
+          "foundation_hint": "custom",
+          "styling_hint": "stylex",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [],
+          "license": "unverified",
+          "source_license_hint": "MIT",
+          "foundation_evidence": "Official Astryx documentation and public repository describe React components authored with StyleX; verify each exact component and its internal dependencies before Port.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true
+        },
+        {
+          "source_id": "astryx",
+          "library": "Astryx",
+          "name": "RichTextEditorTablePlugin",
+          "slug": "RichTextEditorTablePlugin",
+          "description": "",
+          "category": "Components",
+          "preview_url": "https://astryx.atmeta.com/components/RichTextEditorTablePlugin",
+          "source_url": null,
+          "foundation_hint": "custom",
+          "styling_hint": "stylex",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [],
+          "license": "unverified",
+          "source_license_hint": "MIT",
+          "foundation_evidence": "Official Astryx documentation and public repository describe React components authored with StyleX; verify each exact component and its internal dependencies before Port.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true
+        },
+        {
+          "source_id": "astryx",
+          "library": "Astryx",
           "name": "RichTextEditorToolbar",
           "slug": "RichTextEditorToolbar",
           "description": "",
@@ -13449,6 +13572,28 @@
           "category": "Components",
           "preview_url": "https://astryx.atmeta.com/components/Table",
           "source_url": "https://github.com/facebook/astryx/blob/main/packages/core/src/Table/Table.tsx",
+          "foundation_hint": "custom",
+          "styling_hint": "stylex",
+          "foundation": "unverified",
+          "styling": "unverified",
+          "variant": "unverified",
+          "dependencies": [],
+          "license": "unverified",
+          "source_license_hint": "MIT",
+          "foundation_evidence": "Official Astryx documentation and public repository describe React components authored with StyleX; verify each exact component and its internal dependencies before Port.",
+          "port_eligible": false,
+          "verification_status": "unverified",
+          "requires_verification": true
+        },
+        {
+          "source_id": "astryx",
+          "library": "Astryx",
+          "name": "tableAccessibilityGrid",
+          "slug": "tableAccessibilityGrid",
+          "description": "",
+          "category": "Components",
+          "preview_url": "https://astryx.atmeta.com/components/tableAccessibilityGrid",
+          "source_url": "https://github.com/facebook/astryx/blob/main/packages/core/src/Table/plugins/accessibility/tableAccessibilityGrid.tsx",
           "foundation_hint": "custom",
           "styling_hint": "stylex",
           "foundation": "unverified",
@@ -14309,8 +14454,8 @@
         "styling": "antd-style"
       },
       "status": "fresh",
-      "last_checked_at": "2026-12-22T06:14:39+00:00",
-      "last_success_at": "2026-12-22T06:14:39+00:00",
+      "last_checked_at": "2026-12-25T06:37:01+00:00",
+      "last_success_at": "2026-12-25T06:37:01+00:00",
       "error": null,
       "fetch": {
         "https://ui.lobehub.com/llms.txt": {
@@ -14318,8 +14463,8 @@
           "last_modified": "Tue, 22 Dec 2026 04:15:10 GMT"
         },
         "https://api.github.com/repos/lobehub/lobe-ui/git/trees/master?recursive=1": {
-          "etag": "W/\"d7cf000226070dd8fc3f685cc5447e72ef3bc723183013f6ba456267b765c777\"",
-          "last_modified": "Mon, 21 Dec 2026 08:12:55 GMT"
+          "etag": "W/\"0b0ea89ce94609ee15cd1f7ebaa829d26deff38f63bed69321fa2be0034fdf50\"",
+          "last_modified": "Thu, 24 Dec 2026 13:52:59 GMT"
         }
       },
       "config_sha256": "bc6f51482649ada956447dda3759655073c01d2037d8e1415d3c8532621acc4e",
